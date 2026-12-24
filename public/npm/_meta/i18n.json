@@ -1,0 +1,60 @@
+{
+  "_id": "@monetazo/i18n",
+  "name": "@monetazo/i18n",
+  "description": "Languages for Atelier: locale list, translations, provider and formatting.",
+  "dist-tags": {
+    "latest": "0.1.0"
+  },
+  "versions": {
+    "0.1.0": {
+      "name": "@monetazo/i18n",
+      "version": "0.1.0",
+      "description": "Languages for Atelier: locale list, translations, provider and formatting.",
+      "type": "module",
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "sideEffects": false,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./server": {
+          "types": "./dist/server.d.ts",
+          "default": "./dist/server.js"
+        },
+        "./locales.json": "./locales.json"
+      },
+      "files": [
+        "dist",
+        "locales.json",
+        "README.md"
+      ],
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "author": "Monetazo",
+      "license": "UNLICENSED",
+      "homepage": "https://ui.monetazo.com",
+      "publishConfig": {
+        "registry": "https://ui.monetazo.com/npm/"
+      },
+      "_id": "@monetazo/i18n@0.1.0",
+      "dist": {
+        "tarball": "/npm/@monetazo/i18n/-/i18n-0.1.0.tgz",
+        "shasum": "428bdff3cae585b3a31f85e96b35e69b51e3757c",
+        "integrity": "sha512-9Ezy5Mx/L7mcG2Uk43Y69EHSyPdVRTn3FS6G9aOo1reUlHpnIutsmDTGGO3sH9x0vwtNKbQ2q7SWPtTnB+XtIg==",
+        "fileCount": 11,
+        "unpackedSize": 803406
+      }
+    }
+  },
+  "time": {
+    "created": "2026-12-24T18:42:31.591Z",
+    "modified": "2026-12-24T18:42:31.591Z",
+    "0.1.0": "2026-12-24T18:42:31.591Z"
+  },
+  "readme": "# @monetazo/i18n\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\nComponents work in English without a provider. Wrap the app in `<I18nProvider>` for Hindi, Arabic (right to left), French, German and Spanish.\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\nCopyright Monetazo. All rights reserved.\n",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · Atelier</title>
+<meta name="description" content="Live specimens of @monetazo/ui, the React components of Atelier, the Monetazo design language.">
+<link rel="canonical" href="https://ui.monetazo.com/components/">
+<meta property="og:title" content="Components · Atelier"><meta property="og:description" content="Live specimens of @monetazo/ui, the React components of Atelier, the Monetazo design language."><meta property="og:type" content="website">
+<link rel="icon" href="/assets/mark.svg?v=80e1e2d329" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css?v=a4b544ca89"><link rel="stylesheet" href="/assets/ui.css?v=64a3a51768"><link rel="stylesheet" href="/assets/site.css?v=4f0fde1723">
+<script>try{var m=localStorage.getItem("atelier-theme");if(m)document.documentElement.style.colorScheme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top__in">
+ <a class="brand" href="/" aria-label="Monetazo Atelier, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="#0F1115" stroke="var(--line, #2A2E36)"/><path d="M11 29V11h6l3 8 3-8h6v18h-5v-9.5l-3.5 9h-1l-3.5-9V29z" fill="#CCFF3D"/></svg><span><b>Atelier</b><small>by Monetazo</small></span></a>
+ <nav class="nav" aria-label="Sections"><a href="/">Overview</a><a href="/language/">Language</a><a href="/foundations/">Foundations</a><a href="/components/" aria-current="page">Components</a><a href="/packages/">Packages</a></nav>
+ <span class="top__ver">v0.1.0</span>
+ <button class="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="layout">
+<aside class="toc" aria-label="On this page"><p>On this page</p><a href="#buttons">Button</a><a href="#fields">Fields</a><a href="#choosers">Choosers</a><a href="#dates">Dates and periods</a><a href="#overlays">Dialogs, drawers and toasts</a><a href="#table">Data table</a><a href="#states">Status, tabs and empty states</a><a href="#loading">Loading</a></aside>
+<main id="main" class="main">
+<header class="phead"><p class="eyebrow">Components</p><h1>@monetazo/ui</h1><p class="lead">Everything on this page is live: it runs the packed <code>@monetazo/ui@0.1.0</code>, the same build teams install. Try it with the keyboard, and in the dark theme.</p></header>
+<section id="buttons" class="comp"><h2>Button</h2><p>One primary action per view. Volt is kept for the action that moves money. <code>loading</code> keeps the width, sets <code>aria-busy</code> and swallows extra clicks.</p><div class="specimen" data-demo="buttons"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;Button variant=&quot;primary&quot;&gt;Save price&lt;/Button&gt;
+&lt;Button variant=&quot;volt&quot;&gt;Charge ₹1,240&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot; size=&quot;sm&quot;&gt;Split bill&lt;/Button&gt;
+&lt;Button loading={pending}&gt;Send to kitchen&lt;/Button&gt;">Copy</button><pre data-lang="tsx"><code>&lt;Button variant=&quot;primary&quot;&gt;Save price&lt;/Button&gt;
+&lt;Button variant=&quot;volt&quot;&gt;Charge ₹1,240&lt;/Button&gt;
+&lt;Button variant=&quot;secondary&quot; size=&quot;sm&quot;&gt;Split bill&lt;/Button&gt;
+&lt;Button loading={pending}&gt;Send to kitchen&lt;/Button&gt;</code></pre></div></section>
+<section id="fields" class="comp"><h2>Fields</h2><p>Every field has a visible label, an optional hint and an error that says how to fix it. Errors are announced and tied to the field.</p><div class="specimen" data-demo="fields"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;Input label=&quot;Dish name&quot; hint=&quot;Shown on the menu.&quot; value={name} onChange={e =&gt; setName(e.target.value)} /&gt;
+&lt;PhoneInput label=&quot;Guest phone&quot; dialCode=&quot;+91&quot; value={phone} onChange={setPhone} /&gt;
+&lt;CodeInput value={code} onChange={setCode} onComplete={verify} /&gt;">Copy</button><pre data-lang="tsx"><code>&lt;Input label=&quot;Dish name&quot; hint=&quot;Shown on the menu.&quot; value={name} onChange={e =&gt; setName(e.target.value)} /&gt;
+&lt;PhoneInput label=&quot;Guest phone&quot; dialCode=&quot;+91&quot; value={phone} onChange={setPhone} /&gt;
+&lt;CodeInput value={code} onChange={setCode} onComplete={verify} /&gt;</code></pre></div></section>
+<section id="choosers" class="comp"><h2>Choosers</h2><p>Combobox replaces any long select: type to filter, arrows to move, chips when several can be chosen. Switch is for settings that apply at once.</p><div class="specimen" data-demo="choosers"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;Combobox label=&quot;Outlet&quot; options={outlets} value={outlet} onChange={setOutlet} /&gt;
+&lt;Combobox label=&quot;Outlets&quot; multiple options={outlets} value={many} onChange={setMany} /&gt;
+&lt;Switch checked={on} onChange={setOn} label=&quot;Accept eMenu orders&quot; /&gt;
+&lt;SegmentedControl label=&quot;Range&quot; value={v} onChange={setV} options={[...]} /&gt;">Copy</button><pre data-lang="tsx"><code>&lt;Combobox label=&quot;Outlet&quot; options={outlets} value={outlet} onChange={setOutlet} /&gt;
+&lt;Combobox label=&quot;Outlets&quot; multiple options={outlets} value={many} onChange={setMany} /&gt;
+&lt;Switch checked={on} onChange={setOn} label=&quot;Accept eMenu orders&quot; /&gt;
+&lt;SegmentedControl label=&quot;Range&quot; value={v} onChange={setV} options={[...]} /&gt;</code></pre></div></section>
+<section id="dates" class="comp"><h2>Dates and periods</h2><p>No dependency: Intl gives the order, month names and first weekday for the reader's locale. Type a date or pick it. Financial years start where the country's do.</p><div class="specimen" data-demo="dates"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;DatePicker label=&quot;Booking date&quot; value={date} onChange={setDate} /&gt;
+&lt;DateRangePicker label=&quot;Sales period&quot; value={range} onChange={setRange} /&gt;
+&lt;PeriodPicker label=&quot;GST return period&quot; fiscalYearStart={4} value={p} onChange={setP} /&gt;">Copy</button><pre data-lang="tsx"><code>&lt;DatePicker label=&quot;Booking date&quot; value={date} onChange={setDate} /&gt;
+&lt;DateRangePicker label=&quot;Sales period&quot; value={range} onChange={setRange} /&gt;
+&lt;PeriodPicker label=&quot;GST return period&quot; fiscalYearStart={4} value={p} onChange={setP} /&gt;</code></pre></div></section>
+<section id="overlays" class="comp"><h2>Dialogs, drawers and toasts</h2><p>Dialogs confirm and ask short questions; drawers hold a form over a list. Both trap focus, close on Escape (topmost first) and give focus back. Toasts never take focus and can carry an undo.</p><div class="specimen" data-demo="overlays"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;ConfirmDialog title=&quot;Void this ticket?&quot; tone=&quot;danger&quot; confirmLabel=&quot;Void ticket&quot;
+  onConfirm={async () =&gt; voidTicket(id)} onClose={close} /&gt;
+&lt;Drawer title=&quot;Masala dosa&quot; eyebrow=&quot;Edit dish&quot; onSubmit={save} footer={&lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;} onClose={close}&gt;…&lt;/Drawer&gt;
+const toast = useToast(); toast.success(&quot;Price saved&quot;, { action: { label: &quot;Undo&quot;, onClick: undo } });">Copy</button><pre data-lang="tsx"><code>&lt;ConfirmDialog title=&quot;Void this ticket?&quot; tone=&quot;danger&quot; confirmLabel=&quot;Void ticket&quot;
+  onConfirm={async () =&gt; voidTicket(id)} onClose={close} /&gt;
+&lt;Drawer title=&quot;Masala dosa&quot; eyebrow=&quot;Edit dish&quot; onSubmit={save} footer={&lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;} onClose={close}&gt;…&lt;/Drawer&gt;
+const toast = useToast(); toast.success(&quot;Price saved&quot;, { action: { label: &quot;Undo&quot;, onClick: undo } });</code></pre></div></section>
+<section id="table" class="comp"><h2>Data table</h2><p>Sortable headers with <code>aria-sort</code>, selection with bulk actions, skeleton rows while loading, an empty state, sticky header and sideways scrolling on small screens. Values edit in place.</p><div class="specimen" data-demo="table"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;DataTable caption=&quot;Sales by outlet, today&quot; rows={rows} rowKey={r =&gt; r.id} selectable
+  columns={[
+    { key: &quot;outlet&quot;, header: &quot;Outlet&quot;, sortable: true },
+    { key: &quot;net&quot;, header: &quot;Net sales&quot;, align: &quot;end&quot;, sortable: true, cell: r =&gt; inr(r.net) },
+  ]} /&gt;">Copy</button><pre data-lang="tsx"><code>&lt;DataTable caption=&quot;Sales by outlet, today&quot; rows={rows} rowKey={r =&gt; r.id} selectable
+  columns={[
+    { key: &quot;outlet&quot;, header: &quot;Outlet&quot;, sortable: true },
+    { key: &quot;net&quot;, header: &quot;Net sales&quot;, align: &quot;end&quot;, sortable: true, cell: r =&gt; inr(r.net) },
+  ]} /&gt;</code></pre></div></section>
+<section id="states" class="comp"><h2>Status, tabs and empty states</h2><p>Status always carries words as well as colour. Every list has an empty state that says what to do next, and every failure offers a retry.</p><div class="specimen" data-demo="states"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;Badge tone=&quot;warning&quot; dot&gt;Offline 4 min&lt;/Badge&gt;
+&lt;StatusPill tone=&quot;success&quot;&gt;Paid&lt;/StatusPill&gt;
+&lt;Tabs label=&quot;Orders&quot; value={tab} onChange={setTab} items={[{ value: &quot;all&quot;, label: &quot;All&quot;, count: 42 }]} /&gt;
+&lt;EmptyState title=&quot;No bookings tonight&quot; action={&lt;Button&gt;Add a booking&lt;/Button&gt;} /&gt;">Copy</button><pre data-lang="tsx"><code>&lt;Badge tone=&quot;warning&quot; dot&gt;Offline 4 min&lt;/Badge&gt;
+&lt;StatusPill tone=&quot;success&quot;&gt;Paid&lt;/StatusPill&gt;
+&lt;Tabs label=&quot;Orders&quot; value={tab} onChange={setTab} items={[{ value: &quot;all&quot;, label: &quot;All&quot;, count: 42 }]} /&gt;
+&lt;EmptyState title=&quot;No bookings tonight&quot; action={&lt;Button&gt;Add a booking&lt;/Button&gt;} /&gt;</code></pre></div></section>
+<section id="loading" class="comp"><h2>Loading</h2><p>Placeholders take the size of what they replace, so the page does not jump. The spinner is the only motion that remains under reduced motion.</p><div class="specimen" data-demo="loading"><p class="demo-note">Loading the specimen…</p></div><div class="code"><button type="button" class="code__copy" data-copy="&lt;Skeleton width=&quot;60%&quot; height={24} /&gt;
+&lt;SkeletonText lines={3} /&gt;
+&lt;SkeletonCard lines={3} actions /&gt;
+&lt;Spinner /&gt;">Copy</button><pre data-lang="tsx"><code>&lt;Skeleton width=&quot;60%&quot; height={24} /&gt;
+&lt;SkeletonText lines={3} /&gt;
+&lt;SkeletonCard lines={3} actions /&gt;
+&lt;Spinner /&gt;</code></pre></div></section>
+<section class="comp"><h2>Also in the package</h2><p><code>AppShell</code> (sidebar, top bar, app switcher, banners and toasts for every desktop app), <code>GlobalSearch</code>, <code>PageHeader</code>, <code>Section</code>, <code>Card</code>, <code>FormGrid</code>, <code>Popover</code>, <code>TimePicker</code>, <code>DateTimePicker</code>, <code>MonthPicker</code>, <code>useAction</code>, <code>SaveState</code> and <code>useStableHeight</code>. Their types ship with the package.</p></section>
+</main>
+</div>
+<footer class="foot"><div class="foot__in">
+ <span class="brand brand--sm"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="#0F1115" stroke="var(--line, #2A2E36)"/><path d="M11 29V11h6l3 8 3-8h6v18h-5v-9.5l-3.5 9h-1l-3.5-9V29z" fill="#CCFF3D"/></svg><span><b>Atelier</b></span></span>
+ <p>Atelier is the design language of Monetazo, the hospitality platform for restaurants, venues and events. Copyright Monetazo. All rights reserved.</p>
+ <p><a href="/packages/">Registry</a> · <a href="/language/#voice">Writing</a> · <a href="/foundations/#access">Accessibility</a></p>
+</div></footer>
+<script type="module" src="/assets/app.js?v=271cd0077c"></script>
+</body>
+</html>

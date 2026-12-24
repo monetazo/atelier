@@ -1,0 +1,32 @@
+[
+  {
+    "name": "@monetazo/tokens",
+    "version": "0.1.0",
+    "description": "Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.",
+    "size": 5223,
+    "unpackedSize": 22572,
+    "files": 6,
+    "tarball": "/npm/@monetazo/tokens/-/tokens-0.1.0.tgz",
+    "integrity": "sha512-G9wGp2/rKTThrrrC6lIJ5C1HSVwx0N45dP8eQULQXw7gXGH2uSA3LWrH5L6g/UfUumBF0ngE0FmpJLaV06WZOw=="
+  },
+  {
+    "name": "@monetazo/i18n",
+    "version": "0.1.0",
+    "description": "Languages for Atelier: locale list, translations, provider and formatting.",
+    "size": 190970,
+    "unpackedSize": 803406,
+    "files": 11,
+    "tarball": "/npm/@monetazo/i18n/-/i18n-0.1.0.tgz",
+    "integrity": "sha512-9Ezy5Mx/L7mcG2Uk43Y69EHSyPdVRTn3FS6G9aOo1reUlHpnIutsmDTGGO3sH9x0vwtNKbQ2q7SWPtTnB+XtIg=="
+  },
+  {
+    "name": "@monetazo/ui",
+    "version": "0.1.0",
+    "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
+    "size": 59217,
+    "unpackedSize": 252057,
+    "files": 28,
+    "tarball": "/npm/@monetazo/ui/-/ui-0.1.0.tgz",
+    "integrity": "sha512-yZPtM8Glod5/TcjZf07tgnHS/Y1Zlga6Ysk8byj+EvfqrgpUBcsdkrO51MEMg9SWE+rUHdYQWUX4sjSyuB8ijw=="
+  }
+]

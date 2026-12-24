@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language · Atelier</title>
+<meta name="description" content="The principles, voice and process behind Atelier, the Monetazo design language.">
+<link rel="canonical" href="https://ui.monetazo.com/language/">
+<meta property="og:title" content="Language · Atelier"><meta property="og:description" content="The principles, voice and process behind Atelier, the Monetazo design language."><meta property="og:type" content="website">
+<link rel="icon" href="/assets/mark.svg?v=80e1e2d329" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css?v=a4b544ca89"><link rel="stylesheet" href="/assets/ui.css?v=64a3a51768"><link rel="stylesheet" href="/assets/site.css?v=4f0fde1723">
+<script>try{var m=localStorage.getItem("atelier-theme");if(m)document.documentElement.style.colorScheme=m}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top__in">
+ <a class="brand" href="/" aria-label="Monetazo Atelier, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="#0F1115" stroke="var(--line, #2A2E36)"/><path d="M11 29V11h6l3 8 3-8h6v18h-5v-9.5l-3.5 9h-1l-3.5-9V29z" fill="#CCFF3D"/></svg><span><b>Atelier</b><small>by Monetazo</small></span></a>
+ <nav class="nav" aria-label="Sections"><a href="/">Overview</a><a href="/language/" aria-current="page">Language</a><a href="/foundations/">Foundations</a><a href="/components/">Components</a><a href="/packages/">Packages</a></nav>
+ <span class="top__ver">v0.1.0</span>
+ <button class="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="layout">
+<aside class="toc" aria-label="On this page"><p>On this page</p><a href="#principles">Principles</a><a href="#voice">Voice and words</a><a href="#process">How we design</a><a href="#governance">Governance</a></aside>
+<main id="main" class="main">
+<header class="phead"><p class="eyebrow">Language</p><h1>How we design</h1><p class="lead">Atelier is more than a component library. It is a set of decisions we take once, so every team at Monetazo does not have to take them again.</p></header>
+<section id="principles"><h2>Principles</h2><div class="cards"><article class="card"><span class="card__no">01</span><h3>Calm at the counter</h3><p>Our screens are used at the busiest moment of someone's shift. The next action is always the most visible thing; nothing animates for decoration; nothing moves while a finger is on its way to it.</p></article><article class="card"><span class="card__no">02</span><h3>One system, no one-offs</h3><p>If an app needs a date field, a dialog or a table, it uses the one in @monetazo/ui, and extends it there when it falls short. A fix made once reaches all fourteen apps.</p></article><article class="card"><span class="card__no">03</span><h3>Fast is a feature</h3><p>A tap on the POS register answers in the same frame. Loading states keep the size of what they replace, so nothing jumps when the data arrives.</p></article><article class="card"><span class="card__no">04</span><h3>Honest about the network</h3><p>When a device is offline it says so, keeps working, and shows when it last synced. We never pretend an order is sent when it is only saved.</p></article><article class="card"><span class="card__no">05</span><h3>Accessible by default</h3><p>Every component works from the keyboard, names itself to screen readers and meets WCAG 2.1 AA in both themes. Colour is never the only signal.</p></article><article class="card"><span class="card__no">06</span><h3>Local everywhere</h3><p>Money shows its currency and the country's number format. Dates follow the reader's locale. Arabic reads right to left with no extra work for the app.</p></article></div></section>
+<section id="voice"><h2>Voice and words</h2><p>Words are part of the interface. We write the way a good manager speaks to their team during service: short, specific and kind.</p>
+<div class="table"><table><thead><tr><th>Rule</th><th>Write</th><th>Not</th></tr></thead><tbody><tr><td>Sentence case, always</td><td><span class="do">Save price</span></td><td><span class="dont">Save Price</span></td></tr><tr><td>Say what happens</td><td><span class="do">Void ticket</span></td><td><span class="dont">OK</span></td></tr><tr><td>Plain, short words</td><td><span class="do">We could not load this</span></td><td><span class="dont">An unexpected error has occurred</span></td></tr><tr><td>Numbers in the reader's format</td><td><span class="do">₹1,24,000 · AED 4,500.00</span></td><td><span class="dont">1240000 INR</span></td></tr><tr><td>Errors say how to fix it</td><td><span class="do">Use digits only, for example 120.</span></td><td><span class="dont">Invalid input</span></td></tr></tbody></table></div>
+<p class="note">Every string is written in English and translated by its English text through <code>@monetazo/i18n</code>. A missing translation shows the English, never a key.</p></section>
+<section id="process"><h2>How we design</h2><p>Every screen in Monetazo follows the same six steps, from the first brief to the version an app installs.</p>
+<ol class="steps"><li><h3>Brief</h3><p>A spec states the problem, who it is for and how we will know it works. Each acceptance criterion gets a number, and the tests are tagged with it.</p></li><li><h3>Explore</h3><p>Designers draw the flow in the Atelier canvases with real data, for every country edition and both themes, before any code is written.</p></li><li><h3>Tokens first</h3><p>New values enter tokens.json before they reach a screen. Generators write the CSS, the TypeScript and the Dart, so web and Flutter cannot drift.</p></li><li><h3>Build once</h3><p>The component is built in @monetazo/ui or mz_ui, with its keyboard model, focus handling and states (empty, loading, error, offline) from day one.</p></li><li><h3>Prove it</h3><p>Every component ships with keyboard tests and an axe accessibility check. A design review compares the screen with the canvas in light and dark.</p></li><li><h3>Release</h3><p>Changes ship as versioned packages on the Monetazo registry, following semantic versioning, with a changelog the apps read before they upgrade.</p></li></ol></section>
+<section id="governance"><h2>Governance</h2><div class="cards cards--3">
+<article class="card"><h3>Who owns it</h3><p>The Monetazo design team owns Atelier. Product teams contribute; the design team reviews every change to tokens and components.</p></article>
+<article class="card"><h3>Contributing</h3><p>Open a proposal with the problem, the screens that need it and a sketch. Small fixes go straight to a pull request with tests.</p></article>
+<article class="card"><h3>Versions</h3><p>Patch for fixes, minor for new components and props, major for anything that breaks an app. Deprecated props live for one minor release.</p></article>
+</div></section>
+</main>
+</div>
+<footer class="foot"><div class="foot__in">
+ <span class="brand brand--sm"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="#0F1115" stroke="var(--line, #2A2E36)"/><path d="M11 29V11h6l3 8 3-8h6v18h-5v-9.5l-3.5 9h-1l-3.5-9V29z" fill="#CCFF3D"/></svg><span><b>Atelier</b></span></span>
+ <p>Atelier is the design language of Monetazo, the hospitality platform for restaurants, venues and events. Copyright Monetazo. All rights reserved.</p>
+ <p><a href="/packages/">Registry</a> · <a href="/language/#voice">Writing</a> · <a href="/foundations/#access">Accessibility</a></p>
+</div></footer>
+<script type="module" src="/assets/app.js?v=271cd0077c"></script>
+</body>
+</html>

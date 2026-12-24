@@ -1,0 +1,69 @@
+{
+  "_id": "@monetazo/ui",
+  "name": "@monetazo/ui",
+  "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
+  "dist-tags": {
+    "latest": "0.1.0"
+  },
+  "versions": {
+    "0.1.0": {
+      "name": "@monetazo/ui",
+      "version": "0.1.0",
+      "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
+      "type": "module",
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "sideEffects": [
+        "*.css"
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./ui.css": "./dist/ui.css",
+        "./search": {
+          "types": "./dist/search.d.ts",
+          "default": "./dist/search.js"
+        },
+        "./sidebar": {
+          "types": "./dist/sidebar.d.ts",
+          "default": "./dist/sidebar.js"
+        }
+      },
+      "files": [
+        "dist",
+        "README.md"
+      ],
+      "dependencies": {
+        "@monetazo/i18n": "0.1.0",
+        "@monetazo/tokens": "0.1.0"
+      },
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "author": "Monetazo",
+      "license": "UNLICENSED",
+      "homepage": "https://ui.monetazo.com",
+      "publishConfig": {
+        "registry": "https://ui.monetazo.com/npm/"
+      },
+      "_id": "@monetazo/ui@0.1.0",
+      "dist": {
+        "tarball": "/npm/@monetazo/ui/-/ui-0.1.0.tgz",
+        "shasum": "acf60646ae03f824b92ab40c1f6047deb349905d",
+        "integrity": "sha512-yZPtM8Glod5/TcjZf07tgnHS/Y1Zlga6Ysk8byj+EvfqrgpUBcsdkrO51MEMg9SWE+rUHdYQWUX4sjSyuB8ijw==",
+        "fileCount": 28,
+        "unpackedSize": 252057
+      }
+    }
+  },
+  "time": {
+    "created": "2026-12-24T18:42:31.743Z",
+    "modified": "2026-12-24T18:42:31.743Z",
+    "0.1.0": "2026-12-24T18:42:31.743Z"
+  },
+  "readme": "# @monetazo/ui\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n```tsx\nimport \"@monetazo/tokens/tokens.css\";\nimport \"@monetazo/ui/ui.css\";\nimport { Button } from \"@monetazo/ui\";\n\n<Button variant=\"primary\">Save</Button>\n```\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\nCopyright Monetazo. All rights reserved.\n",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /npm/
+Sitemap: https://ui.monetazo.com/sitemap.xml
