@@ -192,7 +192,13 @@ const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
 const apply = (mode: string | null) => {
   document.documentElement.style.colorScheme = mode ?? "light dark";
   document.documentElement.dataset.theme = mode ?? "";
-  if (btn) btn.setAttribute("aria-pressed", String(mode === "dark" || (!mode && matchMedia("(prefers-color-scheme: dark)").matches)));
+  const dark = mode === "dark" || (!mode && matchMedia("(prefers-color-scheme: dark)").matches);
+  if (btn) btn.setAttribute("aria-pressed", String(dark));
+  // The Flutter specimens follow the page's theme.
+  for (const f of document.querySelectorAll<HTMLIFrameElement>("iframe[data-flutter]")) {
+    if (!f.src) f.src = `${f.dataset.flutter}?theme=${dark ? "dark" : "light"}`;
+    else f.contentWindow?.postMessage({ atelierTheme: dark ? "dark" : "light" }, location.origin);
+  }
 };
 apply(localStorage.getItem("atelier-theme"));
 btn?.addEventListener("click", () => {

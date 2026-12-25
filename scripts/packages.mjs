@@ -11,20 +11,32 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MZ = resolve(ROOT, "../monetazo");
 const WEB = join(MZ, "apps/web");
-const PKGS = join(WEB, "packages");
+// Sources come from a commit, never the working tree: other work may be half-way through a change there.
+const SNAP = join(ROOT, "build/snapshot-web");
+const REV = execFileSync("git", ["-C", MZ, "rev-parse", "--short", process.env.MZ_REV ?? "HEAD"], { encoding: "utf8" }).trim();
+rmSync(SNAP, { recursive: true, force: true });
+mkdirSync(SNAP, { recursive: true });
+execFileSync("sh", ["-c", `git -C "${MZ}" archive ${REV} apps/web/packages/i18n apps/web/packages/ui design-system | tar -x -C "${SNAP}"`]);
+for (const p of ["apps/web/node_modules", "apps/web/packages/i18n/node_modules", "apps/web/packages/ui/node_modules"]) execFileSync("ln", ["-s", join(MZ, p), join(SNAP, p)]);
+if (execFileSync("sh", ["-c", `grep -rlE '^(<<<<<<<|>>>>>>>) ' "${SNAP}/apps/web/packages" "${SNAP}/design-system" --include=*.ts --include=*.tsx --include=*.css --include=*.json || true`], { encoding: "utf8" }).trim()) throw new Error(`Conflict markers at ${REV}`);
+console.log(`Monetazo source: ${REV}`);
+const PKGS = join(SNAP, "apps/web/packages");
 const PNPM = join(WEB, "node_modules/.pnpm");
 const esbuild = createRequire(import.meta.url)(join(PNPM, "esbuild@0.28.2/node_modules/esbuild"));
 const TSC = join(PNPM, "typescript@5.9.3/node_modules/typescript/bin/tsc");
 const TYPES = join(PKGS, "ui/node_modules/@types");
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 const BUILD = join(ROOT, "build/pkgs");
 const REG = join(ROOT, "public/npm");
 const META = { author: "Monetazo", license: "UNLICENSED", homepage: "https://ui.monetazo.com", publishConfig: { registry: "https://ui.monetazo.com/npm/" } };
 const README = (name, body) => `# ${name}\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n${body}\n\nInstall from the Monetazo registry:\n\n\`\`\`\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n\`\`\`\n\nCopyright Monetazo. All rights reserved.\n`;
 
 rmSync(BUILD, { recursive: true, force: true });
-rmSync(REG, { recursive: true, force: true });
+// Published versions are permanent: never rebuild one that is already in the registry.
+for (const short of ["tokens", "i18n", "ui"]) {
+  if (existsSync(join(REG, "@monetazo", short, "-", `${short}-${VERSION}.tgz`))) throw new Error(`@monetazo/${short}@${VERSION} is already published: raise VERSION`);
+}
 mkdirSync(BUILD, { recursive: true });
 
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
@@ -53,8 +65,8 @@ async function bundle(entryPoints, outdir, external, banner) {
 
 // ---- @monetazo/tokens
 const tok = join(BUILD, "tokens");
-cpSync(join(PKGS, "tokens/dist"), join(tok, "dist"), { recursive: true });
-cpSync(join(MZ, "design-system/tokens.json"), join(tok, "tokens.json"));
+cpSync(join(WEB, "packages/tokens/dist"), join(tok, "dist"), { recursive: true });
+cpSync(join(SNAP, "design-system/tokens.json"), join(tok, "tokens.json"));
 write(join(tok, "dist/tokens.d.ts"), "/** Every Atelier token as its CSS custom property and value. */\nexport declare const tokens: Record<string, string>;\n");
 json(join(tok, "package.json"), {
   name: "@monetazo/tokens", version: VERSION, description: "Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.",
@@ -68,8 +80,8 @@ write(join(tok, "README.md"), README("@monetazo/tokens", "Load `@monetazo/tokens
 const i18n = join(BUILD, "i18n");
 const i18nSrc = join(PKGS, "i18n/src");
 await bundle([join(i18nSrc, "index.tsx"), join(i18nSrc, "server.ts")], join(i18n, "dist"), ["react", "react/jsx-runtime", "react-dom"]);
-// server.ts must not carry "use client": rebuild it alone without the banner.
-await esbuild.build({ entryPoints: [join(i18nSrc, "server.ts")], outfile: join(i18n, "dist/server.js"), bundle: true, format: "esm", platform: "neutral", target: "es2022", loader: { ".json": "json" }, allowOverwrite: true, logLevel: "warning" });
+// Both entries share one build, so the 68 language catalogues are chunks shipped once. server.js must not carry "use client".
+if (/^["']use client/.test(readFileSync(join(i18n, "dist/server.js"), "utf8"))) throw new Error("server.js carries use client");
 dts("i18n", i18nSrc, ["index.tsx", "server.ts"], join(i18n, "dist"));
 cpSync(join(PKGS, "i18n/locales/index.json"), join(i18n, "locales.json"));
 json(join(i18n, "package.json"), {
@@ -121,10 +133,12 @@ for (const dir of ["tokens", "i18n", "ui"]) {
     fileCount: info.entryCount, unpackedSize: info.unpackedSize,
   };
   const now = new Date().toISOString();
-  json(join(REG, "_meta", `${short}.json`), {
+  const metaPath = join(REG, "_meta", `${short}.json`);
+  const prev = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, "utf8")) : { versions: {}, time: { created: now } };
+  json(metaPath, {
     _id: pkg.name, name: pkg.name, description: pkg.description, "dist-tags": { latest: pkg.version },
-    versions: { [pkg.version]: { ...pkg, _id: `${pkg.name}@${pkg.version}`, dist } },
-    time: { created: now, modified: now, [pkg.version]: now }, readme: readFileSync(join(pkgDir, "README.md"), "utf8"), license: pkg.license,
+    versions: { ...prev.versions, [pkg.version]: { ...pkg, _id: `${pkg.name}@${pkg.version}`, dist } },
+    time: { ...prev.time, modified: now, [pkg.version]: now }, readme: readFileSync(join(pkgDir, "README.md"), "utf8"), license: pkg.license,
   });
   index.push({ name: pkg.name, version: pkg.version, description: pkg.description, size: buf.length, unpackedSize: info.unpackedSize, files: info.entryCount, tarball: dist.tarball, integrity: dist.integrity });
 }

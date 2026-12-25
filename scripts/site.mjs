@@ -12,8 +12,12 @@ const PNPM = join(MZ, "apps/web/node_modules/.pnpm");
 const esbuild = createRequire(import.meta.url)(join(PNPM, "esbuild@0.28.2/node_modules/esbuild"));
 const PUB = join(ROOT, "public");
 const BUILD = join(ROOT, "build/pkgs");
-const T = JSON.parse(readFileSync(join(MZ, "design-system/tokens.json"), "utf8"));
+const T = JSON.parse(readFileSync(join(BUILD, "tokens/tokens.json"), "utf8"));
 const PKGS = JSON.parse(readFileSync(join(PUB, "npm/_meta/index.json"), "utf8"));
+const PUBS = JSON.parse(readFileSync(join(PUB, "pub/_meta/index.json"), "utf8")).packages;
+const FLUTTER_VERSION = PUBS[0].version;
+const LANGS = Object.keys(JSON.parse(readFileSync(join(BUILD, "i18n/locales.json"), "utf8")).locales).length + 1;
+const OLDER = (name) => Object.keys(JSON.parse(readFileSync(join(PUB, "npm/_meta", `${name.split("/")[1]}.json`), "utf8")).versions).filter((v) => v !== VERSION);
 const VERSION = PKGS[0].version;
 const ORIGIN = "https://ui.monetazo.com";
 
@@ -30,14 +34,14 @@ await esbuild.build({
   entryPoints: [join(ROOT, "site/app.tsx")], outfile: join(PUB, "assets/app.js"), bundle: true, format: "esm", minify: true,
   target: "es2022", jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning",
   alias: { "@monetazo/ui": join(BUILD, "ui/dist/index.js"), "@monetazo/i18n": join(BUILD, "i18n/dist/index.js"), react: react("react"), "react-dom": react("react-dom") },
-  // Bundle the published @monetazo/i18n (not the repo source, which moves on). The site is in English,
-  // so the five other catalogues are emptied here; the package itself keeps them.
-  plugins: [{ name: "english-only", setup(b) { b.onLoad({ filter: /i18n[\\/]dist[\\/]index\.js$/ }, (a) => {
-    const src = readFileSync(a.path, "utf8");
-    const out = src.replace(/^var (hi|ar|fr|de|es)_default = \{\n[\s\S]*?\n\};$/gm, "var $1_default = {};");
-    if ((out.match(/_default = \{\};/g) ?? []).length !== 5) throw new Error("english-only: catalogue layout changed");
-    return { contents: out, loader: "js" };
-  }); } }],
+  // Bundle the published @monetazo/i18n (not the repo source, which moves on). The site is in English, so the
+  // language catalogues (one chunk each, loaded on demand) are left out here; the package itself keeps them.
+  plugins: [{ name: "english-only", setup(b) {
+    let stubbed = 0;
+    b.onResolve({ filter: /^\.\/[a-z]{2,3}(?:_[A-Za-z]+)?-[A-Z0-9]{8}\.js$/ }, (a) => (/i18n[\\/]dist[\\/]chunks$/.test(a.resolveDir) ? (stubbed++, { path: a.path, namespace: "empty-catalogue" }) : undefined));
+    b.onLoad({ filter: /.*/, namespace: "empty-catalogue" }, () => ({ contents: "export default {};", loader: "js" }));
+    b.onEnd(() => { if (stubbed < 5) throw new Error(`english-only: only ${stubbed} catalogues found, layout changed`); });
+  } }],
   nodePaths: [join(MZ, "apps/web/packages/ui/node_modules")],
 });
 
@@ -46,7 +50,7 @@ const A = (f) => `/assets/${f}?v=${createHash("sha256").update(readFileSync(join
 
 // ---------- shell
 const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="#0F1115" stroke="var(--line, #2A2E36)"/><path d="M11 29V11h6l3 8 3-8h6v18h-5v-9.5l-3.5 9h-1l-3.5-9V29z" fill="#CCFF3D"/></svg>`;
-const NAV = [["/", "Overview"], ["/language/", "Language"], ["/foundations/", "Foundations"], ["/components/", "Components"], ["/packages/", "Packages"]];
+const NAV = [["/", "Overview"], ["/language/", "Language"], ["/foundations/", "Foundations"], ["/components/", "Components"], ["/flutter/", "Flutter"], ["/packages/", "Packages"]];
 function page({ path, title, description, toc = [], body, wide }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -95,7 +99,7 @@ const head = (eyebrow, h1, lead) => `<header class="phead"><p class="eyebrow">${
 const NPMRC = `@monetazo:registry=${ORIGIN}/npm/`;
 write(join(PUB, "index.html"), page({
   path: "/", wide: true, title: "Atelier · The Monetazo design language",
-  description: "Atelier is the design language of Monetazo: principles, tokens and React components behind every screen, from the POS register to the owner's books.",
+  description: "Atelier is the design language of Monetazo: principles, tokens, and React and Flutter components behind every screen, from the POS register to the owner's books.",
   body: `
 <section class="hero">
  <div class="hero__text">
@@ -109,17 +113,18 @@ write(join(PUB, "index.html"), page({
 <section class="stats" aria-label="Atelier in numbers">
  <div><b>404</b><span>screens drawn in Atelier</span></div>
  <div><b>14</b><span>apps on Flutter and the web</span></div>
- <div><b>6</b><span>languages, including Arabic right to left</span></div>
+ <div><b>${LANGS}</b><span>languages, including Arabic right to left</span></div>
  <div><b>AA</b><span>WCAG 2.1, tested on every component</span></div>
 </section>
 <section class="tiles">
  <a class="tile" href="/language/"><span class="tile__no">01</span><h2>Language</h2><p>Six principles, how we write, and how a screen goes from brief to release.</p></a>
  <a class="tile" href="/foundations/"><span class="tile__no">02</span><h2>Foundations</h2><p>Colour, type, space, radius, elevation and motion, each a token with one job.</p></a>
- <a class="tile" href="/components/"><span class="tile__no">03</span><h2>Components</h2><p>Live specimens of @monetazo/ui: the same code the Monetazo apps ship.</p></a>
- <a class="tile" href="/packages/"><span class="tile__no">04</span><h2>Packages</h2><p>Tokens, languages and components from the Monetazo registry.</p></a>
+ <a class="tile" href="/components/"><span class="tile__no">03</span><h2>React</h2><p>Live specimens of @monetazo/ui: the same code the Monetazo web apps ship.</p></a>
+ <a class="tile" href="/flutter/"><span class="tile__no">04</span><h2>Flutter</h2><p>mz_ui for the POS register, kiosk and guest apps, live in the browser.</p></a>
+ <a class="tile" href="/packages/"><span class="tile__no">05</span><h2>Packages</h2><p>Install for React, Next.js and Flutter from the Monetazo registry.</p></a>
 </section>
 <section class="band">
- <div><p class="eyebrow">Start in two lines</p><h2>Point npm at the Monetazo registry, then install.</h2><p>Works with npm, pnpm, Yarn and Bun. React 19 or later.</p></div>
+ <div><p class="eyebrow">Start in two lines</p><h2>Point npm at the Monetazo registry, then install.</h2><p>Works with npm, pnpm, Yarn and Bun, in React 19 and Next.js. Building in Flutter? <a href="/flutter/">Start here</a>.</p></div>
  <div>${code(`echo "${NPMRC}" >> .npmrc\nnpm install @monetazo/ui`, "sh")}</div>
 </section>`,
 }));
@@ -231,30 +236,96 @@ ${COMPONENTS.map(([id, h, p, snippet]) => `<section id="${id}" class="comp"><h2>
 }));
 
 // ---------- Packages
-const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
+const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${(n / 1024).toFixed(1)} kB`);
+const NEXT_LAYOUT = `// app/layout.tsx
+import "@monetazo/tokens/tokens.css";
+import "@monetazo/ui/ui.css";
+import { cookies, headers } from "next/headers";
+import { I18nProvider } from "@monetazo/i18n";
+import { LOCALE_COOKIE, catalogueFor, dirOf, localeOfRequest } from "@monetazo/i18n/server";
+import { ToastProvider } from "@monetazo/ui";
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Pick the reader's language on the server, so the first paint is already translated.
+  const locale = localeOfRequest((await cookies()).get(LOCALE_COOKIE)?.value, (await headers()).get("accept-language"));
+  const catalogue = locale === "en" ? null : await catalogueFor(locale);
+  return (
+    <html lang={locale} dir={dirOf(locale)}>
+      <body>
+        <I18nProvider initial={locale} catalogue={catalogue}>
+          <ToastProvider>{children}</ToastProvider>
+        </I18nProvider>
+      </body>
+    </html>
+  );
+}`;
+const NEXT_PAGE = `// app/page.tsx: a Server Component can render Atelier components directly
+import { Button, EmptyState } from "@monetazo/ui";
+
+export default function Page() {
+  return <EmptyState title="No bookings tonight" action={<Button>Add a booking</Button>} />;
+}`;
 write(join(PUB, "packages/index.html"), page({
-  path: "/packages/", title: "Packages · Atelier", description: "Install Atelier from the Monetazo package registry: @monetazo/tokens, @monetazo/i18n and @monetazo/ui.",
-  toc: [["install", "Install"], ["use", "Use"], ["list", "Packages"], ["registry", "The registry"]],
-  body: `${head("Packages", "The Monetazo registry", `Atelier ships as three packages from Monetazo's own registry at <code>${ORIGIN}/npm/</code>. It speaks the npm registry protocol, so npm, pnpm, Yarn and Bun install from it as they would from npmjs.com.`)}
+  path: "/packages/", title: "Packages · Atelier", description: "Install Atelier for React, Next.js and Flutter from the Monetazo registry: @monetazo/tokens, @monetazo/i18n, @monetazo/ui, mz_ui and mz_i18n.",
+  toc: [["install", "Install"], ["react", "React"], ["nextjs", "Next.js"], ["languages", "Languages"], ["list", "Packages"], ["flutter", "Flutter"], ["registry", "The registry"]],
+  body: `${head("Packages", "The Monetazo registry", `Atelier ships from Monetazo's own registry: three npm packages at <code>${ORIGIN}/npm/</code> for React and Next.js, and two Dart packages at <code>${ORIGIN}/pub</code> for Flutter. npm, pnpm, Yarn, Bun and <code>flutter pub</code> install from it as they would from npmjs.com or pub.dev.`)}
 <section id="install"><h2>Install</h2><p>Tell your package manager where <code>@monetazo</code> packages live. Add one line to the project's <code>.npmrc</code> (pnpm, npm and Bun read it):</p>
 ${code(NPMRC, "ini")}
 <p>Then install. <code>@monetazo/ui</code> brings the tokens and languages with it.</p>
 <div class="tabs-code">${code("npm install @monetazo/ui", "npm")}${code("pnpm add @monetazo/ui", "pnpm")}${code("yarn add @monetazo/ui", "yarn")}${code("bun add @monetazo/ui", "bun")}</div>
 <p class="note">Yarn Berry reads <code>.yarnrc.yml</code> instead: <code>npmScopes: { monetazo: { npmRegistryServer: "${ORIGIN}/npm/" } }</code>.</p></section>
-<section id="use"><h2>Use</h2><p>Load the two stylesheets once, at the root of the app, then import components. The page follows the device's light or dark setting; set <code>color-scheme</code> on <code>&lt;html&gt;</code> to choose.</p>
-${code(`// app/layout.tsx (Next.js) or main.tsx (Vite)\nimport "@monetazo/tokens/tokens.css";\nimport "@monetazo/ui/ui.css";\n\nimport { Button, ToastProvider } from "@monetazo/ui";\n\nexport default function App() {\n  return (\n    <ToastProvider>\n      <Button variant="primary">Save price</Button>\n    </ToastProvider>\n  );\n}`, "tsx")}
-<p>Components speak English without setup. For other languages, add <code>@monetazo/i18n</code> to the app (pnpm keeps dependencies of dependencies private) and wrap the app in <code>I18nProvider</code>:</p>
-${code(`// pnpm add @monetazo/i18n\nimport { I18nProvider } from "@monetazo/i18n";\n\n<I18nProvider initial="hi">{children}</I18nProvider>  // en, hi, ar, fr, de, es`, "tsx")}</section>
-<section id="list"><h2>Packages</h2><div class="pkgs">${PKGS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Packed</dt><dd>${kb(p.size)}</dd></div><div><dt>Unpacked</dt><dd>${kb(p.unpackedSize)}</dd></div><div><dt>Files</dt><dd>${p.files}</dd></div></dl><p class="pkg__links"><a href="${p.tarball}">Download tarball</a> · <a href="/npm/${p.name}">Registry document</a></p><p class="pkg__int"><code>${p.integrity.slice(0, 40)}…</code></p></article>`).join("")}</div></section>
+<section id="react"><h2>React</h2><p>Load the two stylesheets once, at the root of the app, then import components. The page follows the device's light or dark setting; set <code>color-scheme</code> on <code>&lt;html&gt;</code> to choose. React 19 or later.</p>
+${code(`// main.tsx (Vite)\nimport "@monetazo/tokens/tokens.css";\nimport "@monetazo/ui/ui.css";\n\nimport { Button, ToastProvider } from "@monetazo/ui";\n\nexport default function App() {\n  return (\n    <ToastProvider>\n      <Button variant="primary">Save price</Button>\n    </ToastProvider>\n  );\n}`, "tsx")}</section>
+<section id="nextjs"><h2>Next.js</h2><p>Atelier works in the App Router with no extra configuration: the packages are plain ES modules, so <code>transpilePackages</code> is not needed. <code>@monetazo/ui</code> and <code>@monetazo/i18n</code> mark themselves <code>"use client"</code>, so Server Components can render them directly. <code>@monetazo/i18n/server</code> holds the parts that run on the server: it reads the language from the cookie and the <code>Accept-Language</code> header, and loads that language's catalogue before the first paint.</p>
+${code(NEXT_LAYOUT, "tsx")}
+${code(NEXT_PAGE, "tsx")}
+<p>A complete starter app, with the registry already set up, is in the repository: <a href="https://github.com/monetazo/atelier/tree/main/examples/nextjs">examples/nextjs</a>. Next.js 15 or later.</p></section>
+<section id="languages"><h2>Languages</h2><p>Components speak English without setup. <code>@monetazo/i18n</code> ${VERSION} carries ${LANGS} languages, each a separate chunk that loads only when someone picks it. English is written by our team; the other catalogues are machine translated, and each is marked reviewed once a person has checked it. Add it to the app directly (pnpm keeps dependencies of dependencies private):</p>
+${code(`// pnpm add @monetazo/i18n\nimport { I18nProvider, LanguagePicker } from "@monetazo/i18n";\n\n<I18nProvider initial="hi">\n  <LanguagePicker />\n  {children}\n</I18nProvider>`, "tsx")}</section>
+<section id="list"><h2>Packages</h2><div class="pkgs">${PKGS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Packed</dt><dd>${kb(p.size)}</dd></div><div><dt>Unpacked</dt><dd>${kb(p.unpackedSize)}</dd></div><div><dt>Files</dt><dd>${p.files}</dd></div></dl><p class="pkg__links"><a href="${p.tarball}">Download tarball</a> · <a href="/npm/${p.name}">Registry document</a>${OLDER(p.name).length ? ` · Also ${OLDER(p.name).join(", ")}` : ""}</p><p class="pkg__int"><code>${p.integrity.slice(0, 40)}…</code></p></article>`).join("")}</div></section>
+<section id="flutter"><h2>Flutter</h2><p>For Flutter apps, <code>mz_ui</code> and <code>mz_i18n</code> install from the same registry. The <a href="/flutter/">Flutter page</a> shows every widget live, and how to set up the theme.</p>
+${code(`# pubspec.yaml\ndependencies:\n  mz_ui:\n    hosted: ${ORIGIN}/pub\n    version: ^${FLUTTER_VERSION}`, "yaml")}</section>
 <section id="registry"><h2>The registry</h2><div class="cards cards--3">
-<article class="card"><h3>Read-only and signed by hash</h3><p>Anyone can install; only the Monetazo design team publishes. Every tarball carries a SHA-512 integrity hash that your lockfile checks on every install.</p></article>
-<article class="card"><h3>Versions are permanent</h3><p>A published version never changes. Fixes ship as a new patch version, so a lockfile always installs exactly what it recorded.</p></article>
-<article class="card"><h3>Typed</h3><p>Each package ships its TypeScript declarations and plain ES modules, so it works in Next.js, Vite and any modern bundler with no transpiling.</p></article>
+<article class="card"><h3>Read-only and checked by hash</h3><p>Anyone can install; only the Monetazo design team publishes. Every npm tarball carries a SHA-512 integrity hash and every Dart archive a SHA-256, and your lockfile checks them on every install.</p></article>
+<article class="card"><h3>Versions are permanent</h3><p>A published version never changes. Fixes ship as a new version, and earlier ones stay installable, so a lockfile always installs exactly what it recorded.</p></article>
+<article class="card"><h3>Typed</h3><p>The npm packages ship TypeScript declarations and plain ES modules for Next.js, Vite and any modern bundler. The Dart packages pass <code>flutter analyze</code> with no issues.</p></article>
 </div></section>`,
 }));
 
+// ---------- Flutter
+const FLUTTER_WIDGETS = [
+  ["MzTheme.build", "ThemeData for light and dark, with Atelier type, fields, buttons, dialogs, pickers and page transitions."],
+  ["MzPalette, MzSpace, MzRadius, MzType", "The tokens, generated from the same tokens.json as the web, so Flutter and the web cannot drift."],
+  ["MzButton", "Primary, secondary and ghost; compact, regular and large; loading and success states; an optional caption."],
+  ["MzTextField, MzCodeInput", "Labelled fields with hints and errors; one-box-per-character code entry for sign-in and pairing."],
+  ["MzPinPad, MzKeypad, MzPinEntry", "The staff sign-in pad of the POS register, with light and dark tones for counters and kiosks."],
+  ["MzSelect, MzSwitch, MzCheckbox, MzSegmentedControl", "Choosers with labels screen readers announce."],
+  ["MzCard, MzTile, MzPageHeader, MzStatusPill", "Surfaces and status. Status always carries words as well as colour."],
+  ["MzToast, MzInlineError, MzEmptyState, MzErrorState", "Feedback: one toast for every app, and states that say what to do next."],
+  ["MzSkeleton, MzSkeletonList, MzLoading, MzSuccessTick", "Loading placeholders that keep the size of what they replace."],
+  ["showMzDatePicker, showMzDateRangePicker, showMzTimePicker, showMzSearchablePicker, showMzDrawer", "One picker of each kind and one side drawer, the same in every app."],
+  ["MzPairingScreen, MzPairedPanel", "Pairs a counter device with a venue by code."],
+  ["MzMonetazoLogo, MzPathIcon, MzFocusRing, MzLiveText", "The mark, path icons, the focus ring and live-region text."],
+];
+write(join(PUB, "flutter/index.html"), page({
+  path: "/flutter/", title: "Flutter · Atelier", description: "mz_ui and mz_i18n: Atelier for Flutter. Live specimens, install from the Monetazo pub registry, and theme setup.",
+  toc: [["live", "Live specimens"], ["install", "Install"], ["use", "Use"], ["widgets", "Widgets"], ["list", "Packages"]],
+  body: `${head("Flutter", "mz_ui", `Atelier for Flutter: the tokens, theme and widgets behind the POS register, kiosk, waiter, valet and guest apps. The specimens below are the real <code>mz_ui@${FLUTTER_VERSION}</code>, compiled for the web.`)}
+<section id="live"><h2>Live specimens</h2><p>This is Flutter running in your browser. Tap the buttons, type in the fields, sign in on the PIN pad (2580), and switch the page to dark.</p>
+<div class="flutter-frame"><iframe data-flutter="/flutter/gallery/" title="mz_ui live specimens" loading="lazy"></iframe></div></section>
+<section id="install"><h2>Install</h2><p>Add <code>mz_ui</code> to <code>pubspec.yaml</code>, with the Monetazo registry as its host. <code>mz_i18n</code> comes with it. Flutter 3.27 or later.</p>
+${code(`# pubspec.yaml\ndependencies:\n  mz_ui:\n    hosted: ${ORIGIN}/pub\n    version: ^${FLUTTER_VERSION}`, "yaml")}
+${code("flutter pub get", "sh")}
+<p class="note">No account or token is needed: the registry is read-only and open. <code>dart pub get</code> works the same for Dart-only tools.</p></section>
+<section id="use"><h2>Use</h2><p>Give the app the Atelier theme, then use the widgets. Fonts ship inside the package, so text looks the same on every device, including Arabic and Devanagari.</p>
+${code(`import 'package:flutter/material.dart';\nimport 'package:mz_ui/mz_ui.dart';\n\nvoid main() => runApp(MaterialApp(\n      theme: MzTheme.build(),\n      darkTheme: MzTheme.build(brightness: Brightness.dark),\n      home: Scaffold(\n        body: Center(\n          child: MzButton(\n            label: 'Charge ₹1,240',\n            size: MzButtonSize.large,\n            onPressed: () {},\n          ),\n        ),\n      ),\n    ));`, "dart")}
+<p>Read a colour with <code>MzTheme.of(context).ink</code>, a space with <code>MzSpace.space4</code>, and show feedback with <code>MzToast.show(context, 'Price saved', kind: MzToastKind.success)</code>.</p></section>
+<section id="widgets"><h2>Widgets</h2><table class="table"><thead><tr><th>Widget</th><th>What it is for</th></tr></thead><tbody>${FLUTTER_WIDGETS.map(([n, d]) => `<tr><td><code>${n}</code></td><td>${d}</td></tr>`).join("")}</tbody></table></section>
+<section id="list"><h2>Packages</h2><div class="pkgs">${PUBS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Archive</dt><dd>${kb(p.size)}</dd></div><div><dt>Flutter</dt><dd>3.27+</dd></div><div><dt>Dart</dt><dd>3.6+</dd></div></dl><p class="pkg__links"><a href="${p.archive}">Download archive</a> · <a href="/pub/api/packages/${p.name}">Registry document</a></p><p class="pkg__int"><code>sha256 ${p.sha256.slice(0, 32)}…</code></p></article>`).join("")}</div></section>`,
+}));
+
 write(join(PUB, "assets/mark.svg"), MARK.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("var(--line, #2A2E36)", "#2A2E36"));
-write(join(PUB, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /npm/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+write(join(PUB, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /npm/\nDisallow: /pub/\nDisallow: /flutter/gallery/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 write(join(PUB, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${NAV.map(([h]) => `<url><loc>${ORIGIN}${h}</loc></url>`).join("")}</urlset>\n`);
-write(join(PUB, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/assets/*\n  Cache-Control: public, max-age=3600\n`);
+write(join(PUB, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=3600\n`);
 console.log("site built");

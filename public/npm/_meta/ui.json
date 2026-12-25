@@ -3,7 +3,7 @@
   "name": "@monetazo/ui",
   "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
   "dist-tags": {
-    "latest": "0.1.0"
+    "latest": "0.2.0"
   },
   "versions": {
     "0.1.0": {
@@ -57,12 +57,65 @@
         "fileCount": 28,
         "unpackedSize": 252057
       }
+    },
+    "0.2.0": {
+      "name": "@monetazo/ui",
+      "version": "0.2.0",
+      "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
+      "type": "module",
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "sideEffects": [
+        "*.css"
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./ui.css": "./dist/ui.css",
+        "./search": {
+          "types": "./dist/search.d.ts",
+          "default": "./dist/search.js"
+        },
+        "./sidebar": {
+          "types": "./dist/sidebar.d.ts",
+          "default": "./dist/sidebar.js"
+        }
+      },
+      "files": [
+        "dist",
+        "README.md"
+      ],
+      "dependencies": {
+        "@monetazo/i18n": "0.2.0",
+        "@monetazo/tokens": "0.2.0"
+      },
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "author": "Monetazo",
+      "license": "UNLICENSED",
+      "homepage": "https://ui.monetazo.com",
+      "publishConfig": {
+        "registry": "https://ui.monetazo.com/npm/"
+      },
+      "_id": "@monetazo/ui@0.2.0",
+      "dist": {
+        "tarball": "/npm/@monetazo/ui/-/ui-0.2.0.tgz",
+        "shasum": "1145cd53f5d77e977261039944292fe83cbfacfa",
+        "integrity": "sha512-GHekIImp9B5mnzewu+vC23xElnY2TxqGn19lcGfK9AoHCdmy5SKeJW+IkkAfGP1yRkgfsCWUI4+NeHZPyLrjLg==",
+        "fileCount": 33,
+        "unpackedSize": 350873
+      }
     }
   },
   "time": {
     "created": "2026-12-24T18:42:31.743Z",
-    "modified": "2026-12-24T18:42:31.743Z",
-    "0.1.0": "2026-12-24T18:42:31.743Z"
+    "modified": "2026-12-25T03:23:35.917Z",
+    "0.1.0": "2026-12-24T18:42:31.743Z",
+    "0.2.0": "2026-12-25T03:23:35.917Z"
   },
   "readme": "# @monetazo/ui\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n```tsx\nimport \"@monetazo/tokens/tokens.css\";\nimport \"@monetazo/ui/ui.css\";\nimport { Button } from \"@monetazo/ui\";\n\n<Button variant=\"primary\">Save</Button>\n```\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\nCopyright Monetazo. All rights reserved.\n",
   "license": "UNLICENSED"

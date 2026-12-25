@@ -1,0 +1,19 @@
+name: atelier_gallery
+description: Live specimens of mz_ui for ui.monetazo.com.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  web: ^1.1.1
+  mz_ui:
+    hosted: https://ui.monetazo.com/pub
+    version: ^0.1.0
+
+flutter:
+  uses-material-design: true

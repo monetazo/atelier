@@ -64,7 +64,9 @@ p { margin: 0 0 1em; }
 .stats div + div { padding-left: 24px; border-left: 1px solid var(--line); }
 .stats b { display: block; font: 700 44px/1 var(--font-display); letter-spacing: -0.03em; margin-bottom: 8px; }
 .stats span { color: var(--ink-muted); font-size: 14px; }
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.flutter-frame { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface-sunken); }
+.flutter-frame iframe { display: block; width: 100%; height: 820px; border: 0; }
 .tile { display: block; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px; padding: 24px; color: var(--ink); text-decoration: none; transition: transform var(--mz-dur-fast) var(--mz-ease-standard), box-shadow var(--mz-dur-fast) var(--mz-ease-standard); }
 .tile:hover { transform: translateY(-2px); box-shadow: var(--mz-elev-2); }
 .tile__no { font: 600 13px/1 ui-monospace, Menlo, monospace; color: var(--ink-muted); }
@@ -173,6 +175,7 @@ p { margin: 0 0 1em; }
   .steps li:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
   .radii, .elev { grid-template-columns: repeat(2, 1fr); }
   .top__ver { display: none; }
+  .tiles .tile:last-child { grid-column: span 2; }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 124px; }
@@ -187,6 +190,8 @@ p { margin: 0 0 1em; }
   .tiles, .cards, .tabs-code { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats div { padding: 20px 12px 20px 0; }
+  .tiles .tile:last-child { grid-column: auto; }
+  .flutter-frame iframe { height: 720px; }
   .hero__spec { min-height: 0; }
   .demo-grid { grid-template-columns: minmax(0, 1fr); }
   .specimen .mz-code__box { width: auto; flex: 1 1 0; min-width: 0; max-width: 48px; height: 52px; font-size: 20px; }

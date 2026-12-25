@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /npm/
+Disallow: /pub/
+Disallow: /flutter/gallery/
 Sitemap: https://ui.monetazo.com/sitemap.xml

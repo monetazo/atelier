@@ -7,20 +7,24 @@
 <h1>Atelier</h1>
 
 <p><strong>The Monetazo design language.</strong><br>
-Principles, tokens and React components behind every Monetazo screen.</p>
+Principles, tokens, and React and Flutter components behind every Monetazo screen.</p>
 
 <p>
   <a href="https://ui.monetazo.com"><img alt="Docs" src="https://img.shields.io/badge/docs-ui.monetazo.com-CCFF3D?style=flat-square&labelColor=0F1115"></a>
-  <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-CCFF3D?style=flat-square&labelColor=0F1115"></a>
+  <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.2.0-CCFF3D?style=flat-square&labelColor=0F1115"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-CCFF3D?style=flat-square&labelColor=0F1115">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App_Router-CCFF3D?style=flat-square&labelColor=0F1115">
+  <a href="https://ui.monetazo.com/flutter/"><img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.27+-CCFF3D?style=flat-square&labelColor=0F1115"></a>
   <img alt="WCAG 2.1 AA" src="https://img.shields.io/badge/WCAG_2.1-AA-CCFF3D?style=flat-square&labelColor=0F1115">
-  <img alt="6 languages" src="https://img.shields.io/badge/languages-6-CCFF3D?style=flat-square&labelColor=0F1115">
+  <img alt="6 languages" src="https://img.shields.io/badge/languages-68-CCFF3D?style=flat-square&labelColor=0F1115">
 </p>
 
 <p>
   <a href="https://ui.monetazo.com"><b>Documentation</b></a>
   &nbsp;·&nbsp;
-  <a href="https://ui.monetazo.com/components/">Components</a>
+  <a href="https://ui.monetazo.com/components/">React</a>
+  &nbsp;·&nbsp;
+  <a href="https://ui.monetazo.com/flutter/">Flutter</a>
   &nbsp;·&nbsp;
   <a href="https://ui.monetazo.com/foundations/">Foundations</a>
   &nbsp;·&nbsp;
@@ -35,28 +39,32 @@ Principles, tokens and React components behind every Monetazo screen.</p>
 
 Atelier is how Monetazo looks, reads and behaves, everywhere: the POS register at the counter, the kitchen display, the guest's phone and the owner's books. It is a set of decisions taken once, so that no team has to take them again. Made with the care of a workshop, used at the pace of a Saturday night.
 
-Everything in Atelier is live at **[ui.monetazo.com](https://ui.monetazo.com)**, with interactive specimens of every component, in light and dark, in six languages.
+Everything in Atelier is live at **[ui.monetazo.com](https://ui.monetazo.com)**, with interactive specimens of every React component and every Flutter widget, in light and dark.
 
 <table>
   <tr>
     <td align="center" width="25%"><h3>404</h3>screens drawn in Atelier</td>
     <td align="center" width="25%"><h3>14</h3>apps on Flutter and the web</td>
-    <td align="center" width="25%"><h3>6</h3>languages, including Arabic right to left</td>
+    <td align="center" width="25%"><h3>68</h3>languages, including Arabic right to left</td>
     <td align="center" width="25%"><h3>AA</h3>WCAG 2.1, tested on every component</td>
   </tr>
 </table>
 
 ## Packages
 
-| Package | What it gives you |
-| :-- | :-- |
-| [`@monetazo/tokens`](https://ui.monetazo.com/packages/) | Colour, type, spacing, radius, motion and elevation, as CSS variables and JavaScript. Light and dark in one stylesheet. |
-| [`@monetazo/ui`](https://ui.monetazo.com/components/) | React components: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell. |
-| [`@monetazo/i18n`](https://ui.monetazo.com/language/) | Languages: the locale list, translations, a provider, and number, money and date formatting. |
+| Package | Platform | What it gives you |
+| :-- | :-- | :-- |
+| [`@monetazo/tokens`](https://ui.monetazo.com/packages/) | Web | Colour, type, spacing, radius, motion and elevation, as CSS variables and JavaScript. Light and dark in one stylesheet. |
+| [`@monetazo/ui`](https://ui.monetazo.com/components/) | React, Next.js | Components: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell. |
+| [`@monetazo/i18n`](https://ui.monetazo.com/packages/#languages) | React, Next.js | 68 languages, each loaded on demand, with server helpers for Next.js. |
+| [`mz_ui`](https://ui.monetazo.com/flutter/) | Flutter | Tokens, `MzTheme` and the widgets of the POS register, kiosk, waiter and guest apps. |
+| [`mz_i18n`](https://ui.monetazo.com/flutter/#list) | Flutter | Generated `MzL10n` strings, the person's language with a venue default, and right to left layout. |
 
 ## Quick start
 
-Atelier is served from the Monetazo registry. Point your package manager at it, then install. It works with npm, pnpm, Yarn and Bun, and needs React 19 or later.
+All packages come from the Monetazo registry at ui.monetazo.com. No account or token is needed.
+
+**React** (React 19 or later; npm, pnpm, Yarn or Bun)
 
 ```bash
 echo "@monetazo:registry=https://ui.monetazo.com/npm/" >> .npmrc
@@ -73,7 +81,27 @@ export function SaveBar() {
 }
 ```
 
-The [packages page](https://ui.monetazo.com/packages/) lists every export, with an example for each.
+**Next.js** (App Router, Next.js 15 or later)
+
+The same install. The packages are plain ES modules marked `"use client"`, so Server Components render them directly, and `@monetazo/i18n/server` picks the reader's language before the first paint. A complete starter is in [`examples/nextjs`](examples/nextjs), and the guide is at [ui.monetazo.com/packages/#nextjs](https://ui.monetazo.com/packages/#nextjs).
+
+**Flutter** (Flutter 3.27 or later)
+
+```yaml
+# pubspec.yaml
+dependencies:
+  mz_ui:
+    hosted: https://ui.monetazo.com/pub
+    version: ^0.1.0
+```
+
+```dart
+MaterialApp(
+  theme: MzTheme.build(),
+  darkTheme: MzTheme.build(brightness: Brightness.dark),
+  home: Scaffold(body: MzButton(label: 'Charge ₹1,240', onPressed: () {})),
+);
+```
 
 ## Principles
 
@@ -99,16 +127,17 @@ Read more about our voice, our writing rules and how a screen goes from brief to
 This repository holds the Atelier website and the Monetazo package registry, both served from [ui.monetazo.com](https://ui.monetazo.com).
 
 ```
-site/            Live specimens and site styles
-scripts/
-  site.mjs       Builds the pages and specimens
-  packages.mjs   Builds and packs the packages
-functions/npm/   The read-only npm registry
-public/          The published site and tarballs
-docs/            Release steps for maintainers
+site/              React specimens and site styles
+flutter-gallery/   Flutter specimens, built for the web
+examples/nextjs/   A Next.js starter
+scripts/           Builds the pages, packages and gallery
+functions/npm/     The npm registry, read-only
+functions/pub/     The Flutter (pub) registry, read-only
+public/            The published site, tarballs and archives
+docs/              Release steps for maintainers
 ```
 
-The package sources live in the main Monetazo codebase. The published tarballs are kept here under `public/npm/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
+The package sources live in the main Monetazo codebase. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
 
 <br>
 

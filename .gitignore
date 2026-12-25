@@ -2,3 +2,10 @@ build/
 node_modules/
 .wrangler/
 .DS_Store
+.dart_tool/
+flutter-gallery/build/
+flutter-gallery/pubspec_overrides.yaml
+flutter-gallery/pubspec.lock
+flutter-gallery/.flutter-plugins*
+flutter-gallery/.metadata
+*.iml

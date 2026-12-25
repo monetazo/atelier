@@ -1,0 +1,23 @@
+{
+  "name": "atelier-nextjs-starter",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@monetazo/i18n": "^0.2.0",
+    "@monetazo/tokens": "^0.2.0",
+    "@monetazo/ui": "^0.2.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9"
+  }
+}

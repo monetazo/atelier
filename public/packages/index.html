@@ -4,35 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Packages · Atelier</title>
-<meta name="description" content="Install Atelier from the Monetazo package registry: @monetazo/tokens, @monetazo/i18n and @monetazo/ui.">
+<meta name="description" content="Install Atelier for React, Next.js and Flutter from the Monetazo registry: @monetazo/tokens, @monetazo/i18n, @monetazo/ui, mz_ui and mz_i18n.">
 <link rel="canonical" href="https://ui.monetazo.com/packages/">
-<meta property="og:title" content="Packages · Atelier"><meta property="og:description" content="Install Atelier from the Monetazo package registry: @monetazo/tokens, @monetazo/i18n and @monetazo/ui."><meta property="og:type" content="website">
+<meta property="og:title" content="Packages · Atelier"><meta property="og:description" content="Install Atelier for React, Next.js and Flutter from the Monetazo registry: @monetazo/tokens, @monetazo/i18n, @monetazo/ui, mz_ui and mz_i18n."><meta property="og:type" content="website">
 <link rel="icon" href="/assets/mark.svg?v=80e1e2d329" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css?v=a4b544ca89"><link rel="stylesheet" href="/assets/ui.css?v=64a3a51768"><link rel="stylesheet" href="/assets/site.css?v=10a8396d69">
+<link rel="stylesheet" href="/assets/tokens.css?v=a4b544ca89"><link rel="stylesheet" href="/assets/ui.css?v=2933e2cd86"><link rel="stylesheet" href="/assets/site.css?v=d73b3142c0">
 <script>try{var m=localStorage.getItem("atelier-theme");if(m)document.documentElement.style.colorScheme=m}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top__in">
  <a class="brand" href="/" aria-label="Monetazo Atelier, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="39" rx="10" fill="#0F1115" stroke="var(--line, #2A2E36)"/><path d="M11 29V11h6l3 8 3-8h6v18h-5v-9.5l-3.5 9h-1l-3.5-9V29z" fill="#CCFF3D"/></svg><span><b>Atelier</b><small>by Monetazo</small></span></a>
- <nav class="nav" aria-label="Sections"><a href="/">Overview</a><a href="/language/">Language</a><a href="/foundations/">Foundations</a><a href="/components/">Components</a><a href="/packages/" aria-current="page">Packages</a></nav>
- <span class="top__ver">v0.1.0</span>
+ <nav class="nav" aria-label="Sections"><a href="/">Overview</a><a href="/language/">Language</a><a href="/foundations/">Foundations</a><a href="/components/">Components</a><a href="/flutter/">Flutter</a><a href="/packages/" aria-current="page">Packages</a></nav>
+ <span class="top__ver">v0.2.0</span>
  <a class="theme gh" href="https://github.com/monetazo/atelier" aria-label="Atelier on GitHub" title="Atelier on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
  <button class="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
 </div></header>
 <div class="layout">
-<aside class="toc" aria-label="On this page"><p>On this page</p><a href="#install">Install</a><a href="#use">Use</a><a href="#list">Packages</a><a href="#registry">The registry</a></aside>
+<aside class="toc" aria-label="On this page"><p>On this page</p><a href="#install">Install</a><a href="#react">React</a><a href="#nextjs">Next.js</a><a href="#languages">Languages</a><a href="#list">Packages</a><a href="#flutter">Flutter</a><a href="#registry">The registry</a></aside>
 <main id="main" class="main">
-<header class="phead"><p class="eyebrow">Packages</p><h1>The Monetazo registry</h1><p class="lead">Atelier ships as three packages from Monetazo's own registry at <code>https://ui.monetazo.com/npm/</code>. It speaks the npm registry protocol, so npm, pnpm, Yarn and Bun install from it as they would from npmjs.com.</p></header>
+<header class="phead"><p class="eyebrow">Packages</p><h1>The Monetazo registry</h1><p class="lead">Atelier ships from Monetazo's own registry: three npm packages at <code>https://ui.monetazo.com/npm/</code> for React and Next.js, and two Dart packages at <code>https://ui.monetazo.com/pub</code> for Flutter. npm, pnpm, Yarn, Bun and <code>flutter pub</code> install from it as they would from npmjs.com or pub.dev.</p></header>
 <section id="install"><h2>Install</h2><p>Tell your package manager where <code>@monetazo</code> packages live. Add one line to the project's <code>.npmrc</code> (pnpm, npm and Bun read it):</p>
 <div class="code"><button type="button" class="code__copy" data-copy="@monetazo:registry=https://ui.monetazo.com/npm/">Copy</button><pre data-lang="ini"><code>@monetazo:registry=https://ui.monetazo.com/npm/</code></pre></div>
 <p>Then install. <code>@monetazo/ui</code> brings the tokens and languages with it.</p>
 <div class="tabs-code"><div class="code"><button type="button" class="code__copy" data-copy="npm install @monetazo/ui">Copy</button><pre data-lang="npm"><code>npm install @monetazo/ui</code></pre></div><div class="code"><button type="button" class="code__copy" data-copy="pnpm add @monetazo/ui">Copy</button><pre data-lang="pnpm"><code>pnpm add @monetazo/ui</code></pre></div><div class="code"><button type="button" class="code__copy" data-copy="yarn add @monetazo/ui">Copy</button><pre data-lang="yarn"><code>yarn add @monetazo/ui</code></pre></div><div class="code"><button type="button" class="code__copy" data-copy="bun add @monetazo/ui">Copy</button><pre data-lang="bun"><code>bun add @monetazo/ui</code></pre></div></div>
 <p class="note">Yarn Berry reads <code>.yarnrc.yml</code> instead: <code>npmScopes: { monetazo: { npmRegistryServer: "https://ui.monetazo.com/npm/" } }</code>.</p></section>
-<section id="use"><h2>Use</h2><p>Load the two stylesheets once, at the root of the app, then import components. The page follows the device's light or dark setting; set <code>color-scheme</code> on <code>&lt;html&gt;</code> to choose.</p>
-<div class="code"><button type="button" class="code__copy" data-copy="// app/layout.tsx (Next.js) or main.tsx (Vite)
+<section id="react"><h2>React</h2><p>Load the two stylesheets once, at the root of the app, then import components. The page follows the device's light or dark setting; set <code>color-scheme</code> on <code>&lt;html&gt;</code> to choose. React 19 or later.</p>
+<div class="code"><button type="button" class="code__copy" data-copy="// main.tsx (Vite)
 import &quot;@monetazo/tokens/tokens.css&quot;;
 import &quot;@monetazo/ui/ui.css&quot;;
 
@@ -44,7 +44,7 @@ export default function App() {
       &lt;Button variant=&quot;primary&quot;&gt;Save price&lt;/Button&gt;
     &lt;/ToastProvider&gt;
   );
-}">Copy</button><pre data-lang="tsx"><code>// app/layout.tsx (Next.js) or main.tsx (Vite)
+}">Copy</button><pre data-lang="tsx"><code>// main.tsx (Vite)
 import &quot;@monetazo/tokens/tokens.css&quot;;
 import &quot;@monetazo/ui/ui.css&quot;;
 
@@ -55,21 +55,93 @@ export default function App() {
     &lt;ToastProvider&gt;
       &lt;Button variant=&quot;primary&quot;&gt;Save price&lt;/Button&gt;
     &lt;/ToastProvider&gt;
+  );
+}</code></pre></div></section>
+<section id="nextjs"><h2>Next.js</h2><p>Atelier works in the App Router with no extra configuration: the packages are plain ES modules, so <code>transpilePackages</code> is not needed. <code>@monetazo/ui</code> and <code>@monetazo/i18n</code> mark themselves <code>"use client"</code>, so Server Components can render them directly. <code>@monetazo/i18n/server</code> holds the parts that run on the server: it reads the language from the cookie and the <code>Accept-Language</code> header, and loads that language's catalogue before the first paint.</p>
+<div class="code"><button type="button" class="code__copy" data-copy="// app/layout.tsx
+import &quot;@monetazo/tokens/tokens.css&quot;;
+import &quot;@monetazo/ui/ui.css&quot;;
+import { cookies, headers } from &quot;next/headers&quot;;
+import { I18nProvider } from &quot;@monetazo/i18n&quot;;
+import { LOCALE_COOKIE, catalogueFor, dirOf, localeOfRequest } from &quot;@monetazo/i18n/server&quot;;
+import { ToastProvider } from &quot;@monetazo/ui&quot;;
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Pick the reader's language on the server, so the first paint is already translated.
+  const locale = localeOfRequest((await cookies()).get(LOCALE_COOKIE)?.value, (await headers()).get(&quot;accept-language&quot;));
+  const catalogue = locale === &quot;en&quot; ? null : await catalogueFor(locale);
+  return (
+    &lt;html lang={locale} dir={dirOf(locale)}&gt;
+      &lt;body&gt;
+        &lt;I18nProvider initial={locale} catalogue={catalogue}&gt;
+          &lt;ToastProvider&gt;{children}&lt;/ToastProvider&gt;
+        &lt;/I18nProvider&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}">Copy</button><pre data-lang="tsx"><code>// app/layout.tsx
+import &quot;@monetazo/tokens/tokens.css&quot;;
+import &quot;@monetazo/ui/ui.css&quot;;
+import { cookies, headers } from &quot;next/headers&quot;;
+import { I18nProvider } from &quot;@monetazo/i18n&quot;;
+import { LOCALE_COOKIE, catalogueFor, dirOf, localeOfRequest } from &quot;@monetazo/i18n/server&quot;;
+import { ToastProvider } from &quot;@monetazo/ui&quot;;
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Pick the reader's language on the server, so the first paint is already translated.
+  const locale = localeOfRequest((await cookies()).get(LOCALE_COOKIE)?.value, (await headers()).get(&quot;accept-language&quot;));
+  const catalogue = locale === &quot;en&quot; ? null : await catalogueFor(locale);
+  return (
+    &lt;html lang={locale} dir={dirOf(locale)}&gt;
+      &lt;body&gt;
+        &lt;I18nProvider initial={locale} catalogue={catalogue}&gt;
+          &lt;ToastProvider&gt;{children}&lt;/ToastProvider&gt;
+        &lt;/I18nProvider&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
   );
 }</code></pre></div>
-<p>Components speak English without setup. For other languages, add <code>@monetazo/i18n</code> to the app (pnpm keeps dependencies of dependencies private) and wrap the app in <code>I18nProvider</code>:</p>
+<div class="code"><button type="button" class="code__copy" data-copy="// app/page.tsx: a Server Component can render Atelier components directly
+import { Button, EmptyState } from &quot;@monetazo/ui&quot;;
+
+export default function Page() {
+  return &lt;EmptyState title=&quot;No bookings tonight&quot; action={&lt;Button&gt;Add a booking&lt;/Button&gt;} /&gt;;
+}">Copy</button><pre data-lang="tsx"><code>// app/page.tsx: a Server Component can render Atelier components directly
+import { Button, EmptyState } from &quot;@monetazo/ui&quot;;
+
+export default function Page() {
+  return &lt;EmptyState title=&quot;No bookings tonight&quot; action={&lt;Button&gt;Add a booking&lt;/Button&gt;} /&gt;;
+}</code></pre></div>
+<p>A complete starter app, with the registry already set up, is in the repository: <a href="https://github.com/monetazo/atelier/tree/main/examples/nextjs">examples/nextjs</a>. Next.js 15 or later.</p></section>
+<section id="languages"><h2>Languages</h2><p>Components speak English without setup. <code>@monetazo/i18n</code> 0.2.0 carries 68 languages, each a separate chunk that loads only when someone picks it. English is written by our team; the other catalogues are machine translated, and each is marked reviewed once a person has checked it. Add it to the app directly (pnpm keeps dependencies of dependencies private):</p>
 <div class="code"><button type="button" class="code__copy" data-copy="// pnpm add @monetazo/i18n
-import { I18nProvider } from &quot;@monetazo/i18n&quot;;
+import { I18nProvider, LanguagePicker } from &quot;@monetazo/i18n&quot;;
 
-&lt;I18nProvider initial=&quot;hi&quot;&gt;{children}&lt;/I18nProvider&gt;  // en, hi, ar, fr, de, es">Copy</button><pre data-lang="tsx"><code>// pnpm add @monetazo/i18n
-import { I18nProvider } from &quot;@monetazo/i18n&quot;;
+&lt;I18nProvider initial=&quot;hi&quot;&gt;
+  &lt;LanguagePicker /&gt;
+  {children}
+&lt;/I18nProvider&gt;">Copy</button><pre data-lang="tsx"><code>// pnpm add @monetazo/i18n
+import { I18nProvider, LanguagePicker } from &quot;@monetazo/i18n&quot;;
 
-&lt;I18nProvider initial=&quot;hi&quot;&gt;{children}&lt;/I18nProvider&gt;  // en, hi, ar, fr, de, es</code></pre></div></section>
-<section id="list"><h2>Packages</h2><div class="pkgs"><article class="pkg"><header><h3><code>@monetazo/tokens</code></h3><span class="mz-badge mz-badge--success">0.1.0 · latest</span></header><p>Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.</p><dl><div><dt>Packed</dt><dd>5.1 kB</dd></div><div><dt>Unpacked</dt><dd>22.0 kB</dd></div><div><dt>Files</dt><dd>6</dd></div></dl><p class="pkg__links"><a href="/npm/@monetazo/tokens/-/tokens-0.1.0.tgz">Download tarball</a> · <a href="/npm/@monetazo/tokens">Registry document</a></p><p class="pkg__int"><code>sha512-G9wGp2/rKTThrrrC6lIJ5C1HSVwx0N45d…</code></p></article><article class="pkg"><header><h3><code>@monetazo/i18n</code></h3><span class="mz-badge mz-badge--success">0.1.0 · latest</span></header><p>Languages for Atelier: locale list, translations, provider and formatting.</p><dl><div><dt>Packed</dt><dd>186.5 kB</dd></div><div><dt>Unpacked</dt><dd>784.6 kB</dd></div><div><dt>Files</dt><dd>11</dd></div></dl><p class="pkg__links"><a href="/npm/@monetazo/i18n/-/i18n-0.1.0.tgz">Download tarball</a> · <a href="/npm/@monetazo/i18n">Registry document</a></p><p class="pkg__int"><code>sha512-9Ezy5Mx/L7mcG2Uk43Y69EHSyPdVRTn3F…</code></p></article><article class="pkg"><header><h3><code>@monetazo/ui</code></h3><span class="mz-badge mz-badge--success">0.1.0 · latest</span></header><p>Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.</p><dl><div><dt>Packed</dt><dd>57.8 kB</dd></div><div><dt>Unpacked</dt><dd>246.1 kB</dd></div><div><dt>Files</dt><dd>28</dd></div></dl><p class="pkg__links"><a href="/npm/@monetazo/ui/-/ui-0.1.0.tgz">Download tarball</a> · <a href="/npm/@monetazo/ui">Registry document</a></p><p class="pkg__int"><code>sha512-yZPtM8Glod5/TcjZf07tgnHS/Y1Zlga6Y…</code></p></article></div></section>
+&lt;I18nProvider initial=&quot;hi&quot;&gt;
+  &lt;LanguagePicker /&gt;
+  {children}
+&lt;/I18nProvider&gt;</code></pre></div></section>
+<section id="list"><h2>Packages</h2><div class="pkgs"><article class="pkg"><header><h3><code>@monetazo/tokens</code></h3><span class="mz-badge mz-badge--success">0.2.0 · latest</span></header><p>Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.</p><dl><div><dt>Packed</dt><dd>5.1 kB</dd></div><div><dt>Unpacked</dt><dd>22.0 kB</dd></div><div><dt>Files</dt><dd>6</dd></div></dl><p class="pkg__links"><a href="/npm/@monetazo/tokens/-/tokens-0.2.0.tgz">Download tarball</a> · <a href="/npm/@monetazo/tokens">Registry document</a> · Also 0.1.0</p><p class="pkg__int"><code>sha512-8UllnAhOpNiz7nt6kGNIDla8nhd24on6N…</code></p></article><article class="pkg"><header><h3><code>@monetazo/i18n</code></h3><span class="mz-badge mz-badge--success">0.2.0 · latest</span></header><p>Languages for Atelier: locale list, translations, provider and formatting.</p><dl><div><dt>Packed</dt><dd>19.2 MB</dd></div><div><dt>Unpacked</dt><dd>74.4 MB</dd></div><div><dt>Files</dt><dd>82</dd></div></dl><p class="pkg__links"><a href="/npm/@monetazo/i18n/-/i18n-0.2.0.tgz">Download tarball</a> · <a href="/npm/@monetazo/i18n">Registry document</a> · Also 0.1.0</p><p class="pkg__int"><code>sha512-oONqN35t3XXXdU9wKQlWeLFK5vnPHbDjy…</code></p></article><article class="pkg"><header><h3><code>@monetazo/ui</code></h3><span class="mz-badge mz-badge--success">0.2.0 · latest</span></header><p>Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.</p><dl><div><dt>Packed</dt><dd>81.4 kB</dd></div><div><dt>Unpacked</dt><dd>342.6 kB</dd></div><div><dt>Files</dt><dd>33</dd></div></dl><p class="pkg__links"><a href="/npm/@monetazo/ui/-/ui-0.2.0.tgz">Download tarball</a> · <a href="/npm/@monetazo/ui">Registry document</a> · Also 0.1.0</p><p class="pkg__int"><code>sha512-GHekIImp9B5mnzewu+vC23xElnY2TxqGn…</code></p></article></div></section>
+<section id="flutter"><h2>Flutter</h2><p>For Flutter apps, <code>mz_ui</code> and <code>mz_i18n</code> install from the same registry. The <a href="/flutter/">Flutter page</a> shows every widget live, and how to set up the theme.</p>
+<div class="code"><button type="button" class="code__copy" data-copy="# pubspec.yaml
+dependencies:
+  mz_ui:
+    hosted: https://ui.monetazo.com/pub
+    version: ^0.1.0">Copy</button><pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  mz_ui:
+    hosted: https://ui.monetazo.com/pub
+    version: ^0.1.0</code></pre></div></section>
 <section id="registry"><h2>The registry</h2><div class="cards cards--3">
-<article class="card"><h3>Read-only and signed by hash</h3><p>Anyone can install; only the Monetazo design team publishes. Every tarball carries a SHA-512 integrity hash that your lockfile checks on every install.</p></article>
-<article class="card"><h3>Versions are permanent</h3><p>A published version never changes. Fixes ship as a new patch version, so a lockfile always installs exactly what it recorded.</p></article>
-<article class="card"><h3>Typed</h3><p>Each package ships its TypeScript declarations and plain ES modules, so it works in Next.js, Vite and any modern bundler with no transpiling.</p></article>
+<article class="card"><h3>Read-only and checked by hash</h3><p>Anyone can install; only the Monetazo design team publishes. Every npm tarball carries a SHA-512 integrity hash and every Dart archive a SHA-256, and your lockfile checks them on every install.</p></article>
+<article class="card"><h3>Versions are permanent</h3><p>A published version never changes. Fixes ship as a new version, and earlier ones stay installable, so a lockfile always installs exactly what it recorded.</p></article>
+<article class="card"><h3>Typed</h3><p>The npm packages ship TypeScript declarations and plain ES modules for Next.js, Vite and any modern bundler. The Dart packages pass <code>flutter analyze</code> with no issues.</p></article>
 </div></section>
 </main>
 </div>
@@ -78,6 +150,6 @@ import { I18nProvider } from &quot;@monetazo/i18n&quot;;
  <p>Atelier is the design language of Monetazo, the hospitality platform for restaurants, venues and events. Copyright Monetazo. All rights reserved.</p>
  <p><a href="/packages/">Registry</a> · <a href="/language/#voice">Writing</a> · <a href="/foundations/#access">Accessibility</a> · <a href="https://github.com/monetazo/atelier">GitHub</a> · <a href="https://monetazo.com">monetazo.com</a></p>
 </div></footer>
-<script type="module" src="/assets/app.js?v=271cd0077c"></script>
+<script type="module" src="/assets/app.js?v=019d06a005"></script>
 </body>
 </html>

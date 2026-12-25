@@ -3,7 +3,7 @@
   "name": "@monetazo/i18n",
   "description": "Languages for Atelier: locale list, translations, provider and formatting.",
   "dist-tags": {
-    "latest": "0.1.0"
+    "latest": "0.2.0"
   },
   "versions": {
     "0.1.0": {
@@ -48,12 +48,56 @@
         "fileCount": 11,
         "unpackedSize": 803406
       }
+    },
+    "0.2.0": {
+      "name": "@monetazo/i18n",
+      "version": "0.2.0",
+      "description": "Languages for Atelier: locale list, translations, provider and formatting.",
+      "type": "module",
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "sideEffects": false,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./server": {
+          "types": "./dist/server.d.ts",
+          "default": "./dist/server.js"
+        },
+        "./locales.json": "./locales.json"
+      },
+      "files": [
+        "dist",
+        "locales.json",
+        "README.md"
+      ],
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "author": "Monetazo",
+      "license": "UNLICENSED",
+      "homepage": "https://ui.monetazo.com",
+      "publishConfig": {
+        "registry": "https://ui.monetazo.com/npm/"
+      },
+      "_id": "@monetazo/i18n@0.2.0",
+      "dist": {
+        "tarball": "/npm/@monetazo/i18n/-/i18n-0.2.0.tgz",
+        "shasum": "8d045e3a58cb6bc7b1f0f47f0dcf54998767fecc",
+        "integrity": "sha512-oONqN35t3XXXdU9wKQlWeLFK5vnPHbDjyINZhxD0qLw7p0jQZHBAbXTlXtr2fZ8G+uuOEm9c26CImSDhs6t3tw==",
+        "fileCount": 82,
+        "unpackedSize": 77983244
+      }
     }
   },
   "time": {
     "created": "2026-12-24T18:42:31.591Z",
-    "modified": "2026-12-24T18:42:31.591Z",
-    "0.1.0": "2026-12-24T18:42:31.591Z"
+    "modified": "2026-12-25T03:23:35.714Z",
+    "0.1.0": "2026-12-24T18:42:31.591Z",
+    "0.2.0": "2026-12-25T03:23:35.714Z"
   },
   "readme": "# @monetazo/i18n\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\nComponents work in English without a provider. Wrap the app in `<I18nProvider>` for Hindi, Arabic (right to left), French, German and Spanish.\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\nCopyright Monetazo. All rights reserved.\n",
   "license": "UNLICENSED"
