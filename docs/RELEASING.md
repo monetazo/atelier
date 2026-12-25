@@ -37,6 +37,17 @@ Cloudflare Pages serves files up to 25 MiB: keep every tarball under that (`@mon
    wrangler pages deploy --branch main
    ```
 
+### pub.dev
+
+The same versions go to pub.dev under the owner's Google account (`dart pub login` once). Take the packed archives from `public/pub/packages/`, unpack each outside this repository (pub ignores files this repository's `.gitignore` hides), then in each pubspec remove `publish_to` and change the `mz_ui` dependency to `mz_i18n: ^<version>`. Publish `mz_i18n` first, then `mz_ui`:
+
+```bash
+flutter pub publish --dry-run
+flutter pub publish
+```
+
+A pub.dev version can never be deleted. Within 7 days of publishing it can be retracted, which hides it from new installs.
+
 ## The registries
 
 ```

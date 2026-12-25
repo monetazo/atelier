@@ -14,7 +14,7 @@ Principles, tokens, and React and Flutter components behind every Monetazo scree
   <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.2.0-CCFF3D?style=flat-square&labelColor=0F1115"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-CCFF3D?style=flat-square&labelColor=0F1115">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App_Router-CCFF3D?style=flat-square&labelColor=0F1115">
-  <a href="https://ui.monetazo.com/flutter/"><img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.27+-CCFF3D?style=flat-square&labelColor=0F1115"></a>
+  <a href="https://pub.dev/packages/mz_ui"><img alt="pub.dev" src="https://img.shields.io/pub/v/mz_ui?label=pub.dev&style=flat-square&color=CCFF3D&labelColor=0F1115"></a>
   <img alt="WCAG 2.1 AA" src="https://img.shields.io/badge/WCAG_2.1-AA-CCFF3D?style=flat-square&labelColor=0F1115">
   <img alt="6 languages" src="https://img.shields.io/badge/languages-68-CCFF3D?style=flat-square&labelColor=0F1115">
 </p>
@@ -62,7 +62,7 @@ Everything in Atelier is live at **[ui.monetazo.com](https://ui.monetazo.com)**,
 
 ## Quick start
 
-All packages come from the Monetazo registry at ui.monetazo.com. No account or token is needed.
+The npm packages come from the Monetazo registry at ui.monetazo.com, and the Flutter packages from pub.dev. No account or token is needed.
 
 **React** (React 19 or later; npm, pnpm, Yarn or Bun)
 
@@ -87,13 +87,11 @@ The same install. The packages are plain ES modules marked `"use client"`, so Se
 
 **Flutter** (Flutter 3.27 or later)
 
-```yaml
-# pubspec.yaml
-dependencies:
-  mz_ui:
-    hosted: https://ui.monetazo.com/pub
-    version: ^0.1.0
+```bash
+flutter pub add mz_ui
 ```
+
+`mz_ui` and `mz_i18n` are on [pub.dev](https://pub.dev/packages/mz_ui), and the same versions are served from `https://ui.monetazo.com/pub` for teams that prefer a host they control.
 
 ```dart
 MaterialApp(
