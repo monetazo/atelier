@@ -28,6 +28,9 @@ p { margin: 0 0 1em; }
 .top__ver { font: 500 12px/1 ui-monospace, Menlo, monospace; color: var(--ink-muted); }
 .theme { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .theme svg { width: 18px; height: 18px; }
+.gh { text-decoration: none; }
+.gh:hover { border-color: var(--ink-muted); }
+.theme.gh + .theme { margin-left: -16px; }
 .theme[aria-pressed="true"] { background: var(--volt); color: var(--on-volt); border-color: transparent; }
 
 /* layout */
@@ -175,7 +178,8 @@ p { margin: 0 0 1em; }
   html { scroll-padding-top: 124px; }
   /* header: brand and theme on the first row, the sections on a second row that scrolls sideways */
   .top__in { height: auto; flex-wrap: wrap; gap: 6px 12px; padding: 10px 16px 0; }
-  .theme { margin-left: auto; }
+  .gh { margin-left: auto; }
+  .theme.gh + .theme { margin-left: -4px; }
   .nav { order: 3; flex: 0 0 calc(100% + 32px); margin: 0 -16px; padding: 2px 12px 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { scroll-snap-align: start; padding: 8px 12px; font-size: 15px; }
