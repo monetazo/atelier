@@ -9,3 +9,4 @@ flutter-gallery/pubspec.lock
 flutter-gallery/.flutter-plugins*
 flutter-gallery/.metadata
 *.iml
+packages/flutter/*/pubspec.lock
