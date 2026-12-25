@@ -1,0 +1,66 @@
+name: mz_ui
+description: "Atelier for Flutter: Monetazo design tokens, theme and widgets for the POS register, kiosk, waiter and guest apps."
+version: "0.1.1"
+homepage: "https://ui.monetazo.com/flutter/"
+repository: "https://github.com/monetazo/atelier/tree/main/packages/flutter/mz_ui"
+issue_tracker: "https://github.com/monetazo/atelier/issues"
+environment:
+  sdk: "^3.6.0"
+  flutter: ">=3.27.0"
+topics:
+  - design-system
+  - ui
+  - widget
+  - theme
+dependencies:
+  flutter:
+    sdk: flutter
+  mz_i18n: "^0.1.1"
+flutter:
+  fonts:
+    - family: "Noto Sans Arabic"
+      fonts:
+        - asset: "fonts/NotoSansArabic-Regular.ttf"
+          weight: 400
+        - asset: "fonts/NotoSansArabic-Medium.ttf"
+          weight: 500
+        - asset: "fonts/NotoSansArabic-SemiBold.ttf"
+          weight: 600
+        - asset: "fonts/NotoSansArabic-Bold.ttf"
+          weight: 700
+    - family: "Noto Sans Devanagari"
+      fonts:
+        - asset: "fonts/NotoSansDevanagari-Regular.ttf"
+          weight: 400
+        - asset: "fonts/NotoSansDevanagari-Medium.ttf"
+          weight: 500
+        - asset: "fonts/NotoSansDevanagari-SemiBold.ttf"
+          weight: 600
+        - asset: "fonts/NotoSansDevanagari-Bold.ttf"
+          weight: 700
+    - family: "Space Grotesk"
+      fonts:
+        - asset: "fonts/SpaceGrotesk-Regular.ttf"
+          weight: 400
+        - asset: "fonts/SpaceGrotesk-Medium.ttf"
+          weight: 500
+        - asset: "fonts/SpaceGrotesk-Bold.ttf"
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: "fonts/Inter-Regular.ttf"
+          weight: 400
+        - asset: "fonts/Inter-Medium.ttf"
+          weight: 500
+        - asset: "fonts/Inter-SemiBold.ttf"
+          weight: 600
+        - asset: "fonts/Inter-Bold.ttf"
+          weight: 700
+    - family: "JetBrains Mono"
+      fonts:
+        - asset: "fonts/JetBrainsMono-Regular.ttf"
+          weight: 400
+        - asset: "fonts/JetBrainsMono-Medium.ttf"
+          weight: 500
+        - asset: "fonts/JetBrainsMono-Bold.ttf"
+          weight: 700

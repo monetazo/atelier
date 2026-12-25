@@ -1,0 +1,24 @@
+# mz_i18n
+
+Part of **Atelier**, the Monetazo design language. Documentation and live specimens: https://ui.monetazo.com/flutter/
+
+Generated `MzL10n` strings in more than 60 languages, `MzI18nApp` for the person's language with a venue default, a language picker, and right to left layout.
+
+## Install
+
+```sh
+flutter pub add mz_i18n
+```
+
+The same versions are also served from the Monetazo registry:
+
+```yaml
+dependencies:
+  mz_i18n:
+    hosted: https://ui.monetazo.com/pub
+    version: ^0.1.1
+```
+
+See [example/main.dart](example/main.dart).
+
+Copyright Monetazo. All rights reserved.

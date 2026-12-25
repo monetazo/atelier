@@ -128,6 +128,7 @@ This repository holds the Atelier website and the Monetazo package registry, bot
 site/              React specimens and site styles
 flutter-gallery/   Flutter specimens, built for the web
 examples/nextjs/   A Next.js starter
+packages/flutter/  mz_ui and mz_i18n, as published
 scripts/           Builds the pages, packages and gallery
 functions/npm/     The npm registry, read-only
 functions/pub/     The Flutter (pub) registry, read-only
@@ -135,7 +136,7 @@ public/            The published site, tarballs and archives
 docs/              Release steps for maintainers
 ```
 
-The package sources live in the main Monetazo codebase. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
+The React package sources live in the main Monetazo codebase; the Flutter packages are here as published, under `packages/flutter/`. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
 
 <br>
 
