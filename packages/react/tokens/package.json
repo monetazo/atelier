@@ -1,0 +1,30 @@
+{
+  "name": "@monetazo/tokens",
+  "version": "0.2.1",
+  "description": "Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.",
+  "type": "module",
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "files": [
+    "dist",
+    "tokens.json",
+    "README.md"
+  ],
+  "author": "Monetazo",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://ui.monetazo.com",
+  "publishConfig": {
+    "registry": "https://ui.monetazo.com/npm/"
+  }
+}

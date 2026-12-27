@@ -1,0 +1,35 @@
+{
+  "name": "@monetazo/i18n",
+  "version": "0.2.1",
+  "description": "Languages for Atelier: locale list, translations, provider and formatting.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./locales.json": "./locales.json"
+  },
+  "files": [
+    "dist",
+    "locales.json",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "author": "Monetazo",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://ui.monetazo.com",
+  "publishConfig": {
+    "registry": "https://ui.monetazo.com/npm/"
+  }
+}

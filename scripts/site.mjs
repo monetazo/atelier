@@ -84,8 +84,8 @@ ${body}
 </div>
 <footer class="foot"><div class="foot__in">
  <span class="brand brand--sm">${MARK}<span><b>Atelier</b></span></span>
- <p>Atelier is the design language of Monetazo, the hospitality platform for restaurants, venues and events. Copyright Monetazo. All rights reserved.</p>
- <p><a href="/packages/">Registry</a> · <a href="/language/#voice">Writing</a> · <a href="/foundations/#access">Accessibility</a> · <a href="https://github.com/monetazo/atelier">GitHub</a> · <a href="https://monetazo.com">monetazo.com</a></p>
+ <p>Atelier is the design language of Monetazo, the hospitality platform for restaurants, venues and events. Copyright © 2026 Bhoral LLC, doing business as Monetazo.</p>
+ <p><a href="/packages/#licence">Licence</a> · <a href="/packages/">Registry</a> · <a href="/language/#voice">Writing</a> · <a href="/foundations/#access">Accessibility</a> · <a href="https://github.com/monetazo/atelier">GitHub</a> · <a href="https://monetazo.com">monetazo.com</a></p>
 </div></footer>
 <script type="module" src="${A("app.js")}"></script>
 </body>
@@ -267,7 +267,7 @@ export default function Page() {
 }`;
 write(join(PUB, "packages/index.html"), page({
   path: "/packages/", title: "Packages · Atelier", description: "Install Atelier for React, Next.js and Flutter from the Monetazo registry: @monetazo/tokens, @monetazo/i18n, @monetazo/ui, mz_ui and mz_i18n.",
-  toc: [["install", "Install"], ["react", "React"], ["nextjs", "Next.js"], ["languages", "Languages"], ["list", "Packages"], ["flutter", "Flutter"], ["registry", "The registry"]],
+  toc: [["install", "Install"], ["react", "React"], ["nextjs", "Next.js"], ["languages", "Languages"], ["list", "Packages"], ["flutter", "Flutter"], ["licence", "Licence"], ["registry", "The registry"]],
   body: `${head("Packages", "The Monetazo registry", `Atelier ships from Monetazo's own registry: three npm packages at <code>${ORIGIN}/npm/</code> for React and Next.js, and two Dart packages for Flutter, on pub.dev and at <code>${ORIGIN}/pub</code>. npm, pnpm, Yarn, Bun and <code>flutter pub</code> install from it as they would from npmjs.com or pub.dev.`)}
 <section id="install"><h2>Install</h2><p>Tell your package manager where <code>@monetazo</code> packages live. Add one line to the project's <code>.npmrc</code> (pnpm, npm and Bun read it):</p>
 ${code(NPMRC, "ini")}
@@ -285,6 +285,9 @@ ${code(`// pnpm add @monetazo/i18n\nimport { I18nProvider, LanguagePicker } from
 <section id="list"><h2>Packages</h2><div class="pkgs">${PKGS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Packed</dt><dd>${kb(p.size)}</dd></div><div><dt>Unpacked</dt><dd>${kb(p.unpackedSize)}</dd></div><div><dt>Files</dt><dd>${p.files}</dd></div></dl><p class="pkg__links"><a href="${p.tarball}">Download tarball</a> · <a href="/npm/${p.name}">Registry document</a>${OLDER(p.name).length ? ` · Also ${OLDER(p.name).join(", ")}` : ""}</p><p class="pkg__int"><code>${p.integrity.slice(0, 40)}…</code></p></article>`).join("")}</div></section>
 <section id="flutter"><h2>Flutter</h2><p>For Flutter apps, <code>mz_ui</code> and <code>mz_i18n</code> are on <a href="https://pub.dev/packages/mz_ui">pub.dev</a>, and also served from the Monetazo registry. The <a href="/flutter/">Flutter page</a> shows every widget live, and how to set up the theme.</p>
 ${code("flutter pub add mz_ui", "sh")}</section>
+<section id="licence"><h2>Licence and credit</h2><p>Atelier is source available under the <a href="https://github.com/monetazo/atelier/blob/main/LICENSE">Atelier Community License 1.0</a>. It is free, including in commercial products, for individuals and for organisations with annual turnover under US$500,000. If you build for a client, the client must qualify too. In any product people outside your organisation can use, show this credit:</p>
+${code('<a href="https://ui.monetazo.com">Built with Atelier by Monetazo</a>', "html")}
+<p>At US$500,000 or more you need a commercial licence: <a href="mailto:legal@bhoral.com">legal@bhoral.com</a>.</p></section>
 <section id="registry"><h2>The registry</h2><div class="cards cards--3">
 <article class="card"><h3>Read-only and checked by hash</h3><p>Anyone can install; only the Monetazo design team publishes. Every npm tarball carries a SHA-512 integrity hash and every Dart archive a SHA-256, and your lockfile checks them on every install.</p></article>
 <article class="card"><h3>Versions are permanent</h3><p>A published version never changes. Fixes ship as a new version, and earlier ones stay installable, so a lockfile always installs exactly what it recorded.</p></article>

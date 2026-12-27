@@ -1,0 +1,96 @@
+/* Generated from design-system/tokens.json. Do not edit. */
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#F4F3EE, #0F1115);
+  --surface-raised: light-dark(#FFFFFF, #1A1D23);
+  --surface-sunken: light-dark(#ECEBE4, #08090C);
+  --surface-inverse: light-dark(#0F1115, #F4F3EE);
+  --line: light-dark(#DAD8CF, #2A2E36);
+  --line-strong: light-dark(#8A8980, #6B6F78);
+  --ink: light-dark(#0F1115, #F4F3EE);
+  --ink-muted: light-dark(#55554F, #9A9A94);
+  --ink-inverse: light-dark(#F4F3EE, #0F1115);
+  --volt: light-dark(#CCFF3D, #CCFF3D);
+  --on-volt: light-dark(#0F1115, #0F1115);
+  --coral: light-dark(#FF5B3A, #FF5B3A);
+  --on-coral: light-dark(#0F1115, #0F1115);
+  --coral-text: light-dark(#B83D1F, #FF7A6B);
+  --indigo: light-dark(#5B5BF0, #8C8CFF);
+  --indigo-text: light-dark(#4646D9, #8C8CFF);
+  --on-indigo: light-dark(#FFFFFF, #0F1115);
+  --action-primary: light-dark(#0F1115, #CCFF3D);
+  --on-action-primary: light-dark(#F4F3EE, #0F1115);
+  --focus-ring: light-dark(#4646D9, #CCFF3D);
+  --logo-dot: light-dark(#FF5B3A, #CCFF3D);
+  --success: light-dark(#18763F, #4ADE80);
+  --success-soft: light-dark(#DCF2E3, #12301F);
+  --warning: light-dark(#8A5600, #FFB020);
+  --warning-soft: light-dark(#FBEBCB, #33260A);
+  --danger: light-dark(#C0271B, #FF7A6B);
+  --danger-soft: light-dark(#FBE0DC, #3A1612);
+  --product-pay: light-dark(#CCFF3D, #CCFF3D);
+  --product-pay-text: light-dark(#3F7A00, #CCFF3D);
+  --product-events: light-dark(#FF5B3A, #FF5B3A);
+  --product-events-text: light-dark(#B83D1F, #FF7A6B);
+  --product-commerce: light-dark(#FFB020, #FFB020);
+  --product-commerce-text: light-dark(#8A5600, #FFB020);
+  --product-books: light-dark(#2EC4B6, #2EC4B6);
+  --product-books-text: light-dark(#1A7A72, #2EC4B6);
+  --product-work: light-dark(#4DA3FF, #4DA3FF);
+  --product-work-text: light-dark(#1F6FC4, #4DA3FF);
+  --product-studio: light-dark(#5B5BF0, #5B5BF0);
+  --product-studio-text: light-dark(#4646D9, #8C8CFF);
+  --product-insights: light-dark(#FF6FB5, #FF6FB5);
+  --product-insights-text: light-dark(#C2307C, #FF6FB5);
+  --product-connect: light-dark(#0F1115, #F4F3EE);
+  --product-connect-text: light-dark(#0F1115, #F4F3EE);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --mz-control-sm: 32px;
+  --mz-control-md: 40px;
+  --mz-control-lg: 48px;
+  --mz-radius-sm: 8px;
+  --mz-radius-md: 10px;
+  --mz-radius-lg: 16px;
+  --mz-radius-pill: 999px;
+  --mz-dur-instant: 100ms;
+  --mz-dur-fast: 150ms;
+  --mz-dur-base: 200ms;
+  --mz-dur-slow: 300ms;
+  --mz-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --mz-ease-emphasised: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --mz-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --mz-elev-0: none;
+  --mz-elev-1: 0 1px 2px rgba(15,17,21,0.06), 0 4px 16px rgba(15,17,21,0.06);
+  --mz-elev-2: 0 12px 32px rgba(15,17,21,0.16);
+  --mz-elev-3: 0 24px 64px rgba(15,17,21,0.24);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mz-dur-instant: 0ms;
+    --mz-dur-fast: 0ms;
+    --mz-dur-base: 0ms;
+    --mz-dur-slow: 0ms;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mz-elev-0: none;
+    --mz-elev-1: 0 1px 2px rgba(0,0,0,0.4);
+    --mz-elev-2: 0 12px 32px rgba(0,0,0,0.55);
+    --mz-elev-3: 0 24px 64px rgba(0,0,0,0.65);
+  }
+}

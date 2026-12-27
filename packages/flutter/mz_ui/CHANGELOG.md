@@ -1,3 +1,7 @@
+## 0.1.2
+
+- New licence: the Atelier Community License 1.0. Free, with credit, for individuals and organisations with annual turnover under US$500,000. No code changes.
+
 ## 0.1.1
 
 - Works with current Flutter: allows intl 0.20, timezone 0.11 and flutter_secure_storage 10 and 11.

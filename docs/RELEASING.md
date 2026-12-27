@@ -1,5 +1,7 @@
 # Releasing Atelier
 
+`LICENSE` at the root is the one copy of the licence text; `scripts/licence.mjs` puts it in every package. `packages.mjs` also writes the React source to `packages/react/`, and `flutter.mjs` the Flutter source to `packages/flutter/`: never edit those by hand.
+
 The site and both registries deploy together to Cloudflare Pages (project `monetazo-ui`). Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in your environment first. The build scripts expect the Monetazo source checked out next to this repository, at `../monetazo`, and Flutter at `~/development/flutter` (or set `FLUTTER`).
 
 Both package scripts read the Monetazo source from a commit (`HEAD`, or `MZ_REV=<commit>`), never from the working tree, and refuse to build if they find merge-conflict markers.

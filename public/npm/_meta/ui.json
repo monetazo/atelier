@@ -3,7 +3,7 @@
   "name": "@monetazo/ui",
   "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
   "dist-tags": {
-    "latest": "0.2.0"
+    "latest": "0.2.1"
   },
   "versions": {
     "0.1.0": {
@@ -109,14 +109,67 @@
         "fileCount": 33,
         "unpackedSize": 350873
       }
+    },
+    "0.2.1": {
+      "name": "@monetazo/ui",
+      "version": "0.2.1",
+      "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
+      "type": "module",
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "sideEffects": [
+        "*.css"
+      ],
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./ui.css": "./dist/ui.css",
+        "./search": {
+          "types": "./dist/search.d.ts",
+          "default": "./dist/search.js"
+        },
+        "./sidebar": {
+          "types": "./dist/sidebar.d.ts",
+          "default": "./dist/sidebar.js"
+        }
+      },
+      "files": [
+        "dist",
+        "README.md"
+      ],
+      "dependencies": {
+        "@monetazo/i18n": "0.2.1",
+        "@monetazo/tokens": "0.2.1"
+      },
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "author": "Monetazo",
+      "license": "SEE LICENSE IN LICENSE",
+      "homepage": "https://ui.monetazo.com",
+      "publishConfig": {
+        "registry": "https://ui.monetazo.com/npm/"
+      },
+      "_id": "@monetazo/ui@0.2.1",
+      "dist": {
+        "tarball": "/npm/@monetazo/ui/-/ui-0.2.1.tgz",
+        "shasum": "f24f6132d7376152c90a32391ce26adf9b25a458",
+        "integrity": "sha512-Gd0BfJwKeO1YzHFyi5KZfCCDHAAURbcGHj/bA7ZGsFZHkPo7RGjOgneDNozAsR5oe0qVSK6GdnmTU8RtKVUCTg==",
+        "fileCount": 34,
+        "unpackedSize": 355005
+      }
     }
   },
   "time": {
     "created": "2026-12-24T18:42:31.743Z",
-    "modified": "2026-12-25T03:23:35.917Z",
+    "modified": "2026-12-27T04:40:06.359Z",
     "0.1.0": "2026-12-24T18:42:31.743Z",
-    "0.2.0": "2026-12-25T03:23:35.917Z"
+    "0.2.0": "2026-12-25T03:23:35.917Z",
+    "0.2.1": "2026-12-27T04:40:06.359Z"
   },
-  "readme": "# @monetazo/ui\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n```tsx\nimport \"@monetazo/tokens/tokens.css\";\nimport \"@monetazo/ui/ui.css\";\nimport { Button } from \"@monetazo/ui\";\n\n<Button variant=\"primary\">Save</Button>\n```\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\nCopyright Monetazo. All rights reserved.\n",
-  "license": "UNLICENSED"
+  "readme": "# @monetazo/ui\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n```tsx\nimport \"@monetazo/tokens/tokens.css\";\nimport \"@monetazo/ui/ui.css\";\nimport { Button } from \"@monetazo/ui\";\n\n<Button variant=\"primary\">Save</Button>\n```\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\n## Licence and credit\n\nSource available under the Atelier Community License 1.0 (see LICENSE). Free for individuals, and for organisations with annual turnover under US$500,000. Products people outside your organisation can use must show this credit:\n\n> Built with [Atelier](https://ui.monetazo.com) by Monetazo\n\nAt US$500,000 or more, ask for a commercial licence: legal@bhoral.com.\n\nCopyright © 2026 Bhoral LLC, doing business as Monetazo.\n",
+  "license": "SEE LICENSE IN LICENSE"
 }

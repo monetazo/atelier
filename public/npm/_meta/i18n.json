@@ -3,7 +3,7 @@
   "name": "@monetazo/i18n",
   "description": "Languages for Atelier: locale list, translations, provider and formatting.",
   "dist-tags": {
-    "latest": "0.2.0"
+    "latest": "0.2.1"
   },
   "versions": {
     "0.1.0": {
@@ -91,14 +91,58 @@
         "fileCount": 82,
         "unpackedSize": 77983244
       }
+    },
+    "0.2.1": {
+      "name": "@monetazo/i18n",
+      "version": "0.2.1",
+      "description": "Languages for Atelier: locale list, translations, provider and formatting.",
+      "type": "module",
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "sideEffects": false,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./server": {
+          "types": "./dist/server.d.ts",
+          "default": "./dist/server.js"
+        },
+        "./locales.json": "./locales.json"
+      },
+      "files": [
+        "dist",
+        "locales.json",
+        "README.md"
+      ],
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "author": "Monetazo",
+      "license": "SEE LICENSE IN LICENSE",
+      "homepage": "https://ui.monetazo.com",
+      "publishConfig": {
+        "registry": "https://ui.monetazo.com/npm/"
+      },
+      "_id": "@monetazo/i18n@0.2.1",
+      "dist": {
+        "tarball": "/npm/@monetazo/i18n/-/i18n-0.2.1.tgz",
+        "shasum": "ebb8500992b694566a9ed7aa292b1a1b3997df4b",
+        "integrity": "sha512-x1UasdZk4HXLRTdLBc15dG0tLO4A9WzCQvdNW+TdO85k0EYHpWh406YIpTAi0KRyBkovZK6pS8u770PKASgBbw==",
+        "fileCount": 83,
+        "unpackedSize": 77987376
+      }
     }
   },
   "time": {
     "created": "2026-12-24T18:42:31.591Z",
-    "modified": "2026-12-25T03:23:35.714Z",
+    "modified": "2026-12-27T04:40:06.188Z",
     "0.1.0": "2026-12-24T18:42:31.591Z",
-    "0.2.0": "2026-12-25T03:23:35.714Z"
+    "0.2.0": "2026-12-25T03:23:35.714Z",
+    "0.2.1": "2026-12-27T04:40:06.188Z"
   },
-  "readme": "# @monetazo/i18n\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\nComponents work in English without a provider. Wrap the app in `<I18nProvider>` for Hindi, Arabic (right to left), French, German and Spanish.\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\nCopyright Monetazo. All rights reserved.\n",
-  "license": "UNLICENSED"
+  "readme": "# @monetazo/i18n\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\nComponents work in English without a provider. Wrap the app in `<I18nProvider>` for Hindi, Arabic (right to left), French, German and Spanish.\n\nInstall from the Monetazo registry:\n\n```\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n```\n\n## Licence and credit\n\nSource available under the Atelier Community License 1.0 (see LICENSE). Free for individuals, and for organisations with annual turnover under US$500,000. Products people outside your organisation can use must show this credit:\n\n> Built with [Atelier](https://ui.monetazo.com) by Monetazo\n\nAt US$500,000 or more, ask for a commercial licence: legal@bhoral.com.\n\nCopyright © 2026 Bhoral LLC, doing business as Monetazo.\n",
+  "license": "SEE LICENSE IN LICENSE"
 }

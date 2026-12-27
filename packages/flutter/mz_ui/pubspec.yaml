@@ -1,6 +1,6 @@
 name: mz_ui
 description: "Atelier for Flutter: Monetazo design tokens, theme and widgets for the POS register, kiosk, waiter and guest apps."
-version: "0.1.1"
+version: "0.1.2"
 homepage: "https://ui.monetazo.com/flutter/"
 repository: "https://github.com/monetazo/atelier/tree/main/packages/flutter/mz_ui"
 issue_tracker: "https://github.com/monetazo/atelier/issues"
@@ -15,7 +15,7 @@ topics:
 dependencies:
   flutter:
     sdk: flutter
-  mz_i18n: "^0.1.1"
+  mz_i18n: "^0.1.2"
 flutter:
   fonts:
     - family: "Noto Sans Arabic"

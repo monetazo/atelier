@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, rea
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LICENCE, LICENCE_README } from "./licence.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MZ = resolve(ROOT, "../monetazo");
@@ -26,11 +27,11 @@ const esbuild = createRequire(import.meta.url)(join(PNPM, "esbuild@0.28.2/node_m
 const TSC = join(PNPM, "typescript@5.9.3/node_modules/typescript/bin/tsc");
 const TYPES = join(PKGS, "ui/node_modules/@types");
 
-export const VERSION = "0.2.0";
+export const VERSION = "0.2.1";
 const BUILD = join(ROOT, "build/pkgs");
 const REG = join(ROOT, "public/npm");
-const META = { author: "Monetazo", license: "UNLICENSED", homepage: "https://ui.monetazo.com", publishConfig: { registry: "https://ui.monetazo.com/npm/" } };
-const README = (name, body) => `# ${name}\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n${body}\n\nInstall from the Monetazo registry:\n\n\`\`\`\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n\`\`\`\n\nCopyright Monetazo. All rights reserved.\n`;
+const META = { author: "Monetazo", license: "SEE LICENSE IN LICENSE", homepage: "https://ui.monetazo.com", publishConfig: { registry: "https://ui.monetazo.com/npm/" } };
+const README = (name, body) => `# ${name}\n\nPart of **Atelier**, the Monetazo design language. Documentation: https://ui.monetazo.com\n\n${body}\n\nInstall from the Monetazo registry:\n\n\`\`\`\n# .npmrc\n@monetazo:registry=https://ui.monetazo.com/npm/\n\`\`\`\n\n${LICENCE_README}`;
 
 rmSync(BUILD, { recursive: true, force: true });
 // Published versions are permanent: never rebuild one that is already in the registry.
@@ -118,6 +119,7 @@ write(join(ui, "README.md"), README("@monetazo/ui", "```tsx\nimport \"@monetazo/
 const index = [];
 for (const dir of ["tokens", "i18n", "ui"]) {
   const pkgDir = join(BUILD, dir);
+  write(join(pkgDir, "LICENSE"), LICENCE);
   const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
   const short = pkg.name.split("/")[1];
   const outDir = join(REG, "@monetazo", short, "-");
@@ -144,3 +146,31 @@ for (const dir of ["tokens", "i18n", "ui"]) {
 }
 json(join(REG, "_meta", "index.json"), index);
 console.log(index.map((p) => `${p.name}@${p.version}  ${(p.size / 1024).toFixed(1)} kB packed, ${p.files} files`).join("\n"));
+
+// ---- the source as published, in this repository (packages/react), so people can read and change it.
+// Left out: anything the packages do not ship (the flow builder, the assistant's server parts) and internal tooling.
+const OUT = join(ROOT, "packages/react");
+const PRIVATE = /[\\/]src[\\/]flow([\\/]|$)|[\\/]assistant[\\/](check|server)\.ts$|\.test\.tsx?$|[\\/]test-(kit|setup)\.ts$|\.DS_Store$/;
+rmSync(OUT, { recursive: true, force: true });
+for (const short of ["ui", "i18n"]) {
+  cpSync(join(PKGS, short, "src"), join(OUT, short, "src"), { recursive: true, filter: (s) => !PRIVATE.test(s) });
+  for (const f of ["package.json", "README.md"]) cpSync(join(BUILD, short, f), join(OUT, short, f));
+}
+cpSync(join(PKGS, "i18n/locales"), join(OUT, "i18n/locales"), { recursive: true });
+for (const f of ["tokens.json", "package.json", "README.md", "dist"]) cpSync(join(BUILD, "tokens", f), join(OUT, "tokens", f), { recursive: true });
+for (const short of ["tokens", "i18n", "ui"]) write(join(OUT, short, "LICENSE"), LICENCE);
+// The assistant client is typed from Monetazo's private API contract. Outside it, only the fields the panel reads by name are typed.
+write(join(OUT, "ui/src/assistant/api-client.d.ts"), `declare module "@monetazo/api-client/assistant" {
+  type Page = { type: string; app: import("./registry").AssistantApp; href: string; page?: import("./registry").PageRef; auto?: boolean };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  export type components = { schemas: { NavigateEvent: Page; ProposeChangeEvent: Page; [name: string]: any } };
+}
+`);
+json(join(OUT, "tsconfig.json"), {
+  compilerOptions: {
+    target: "ES2022", module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", strict: true, noEmit: true, skipLibCheck: true, noImplicitAny: false,
+    lib: ["ES2022", "DOM", "DOM.Iterable"], resolveJsonModule: true, allowImportingTsExtensions: true, types: [],
+    paths: { "@monetazo/i18n": ["./i18n/src/index.tsx"] },
+  },
+  include: ["ui/src", "i18n/src"],
+});

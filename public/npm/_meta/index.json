@@ -1,32 +1,32 @@
 [
   {
     "name": "@monetazo/tokens",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.",
-    "size": 5223,
-    "unpackedSize": 22572,
-    "files": 6,
-    "tarball": "/npm/@monetazo/tokens/-/tokens-0.2.0.tgz",
-    "integrity": "sha512-8UllnAhOpNiz7nt6kGNIDla8nhd24on6N4nHkAs93WS4PsJbZmFrQm/UsBRUrkfahjz7mghlxzmKcNv8ZxfDbw=="
+    "size": 7052,
+    "unpackedSize": 26704,
+    "files": 7,
+    "tarball": "/npm/@monetazo/tokens/-/tokens-0.2.1.tgz",
+    "integrity": "sha512-4TNATdDMUbkf9Tc9Z8RIoAS4PwrzO3NEJ/BqQy6+Bt5oZZqqGUTKeTwvRwiLwaOu0M2HgEoMvmsqklkYozGOig=="
   },
   {
     "name": "@monetazo/i18n",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Languages for Atelier: locale list, translations, provider and formatting.",
-    "size": 20135913,
-    "unpackedSize": 77983244,
-    "files": 82,
-    "tarball": "/npm/@monetazo/i18n/-/i18n-0.2.0.tgz",
-    "integrity": "sha512-oONqN35t3XXXdU9wKQlWeLFK5vnPHbDjyINZhxD0qLw7p0jQZHBAbXTlXtr2fZ8G+uuOEm9c26CImSDhs6t3tw=="
+    "size": 20137799,
+    "unpackedSize": 77987376,
+    "files": 83,
+    "tarball": "/npm/@monetazo/i18n/-/i18n-0.2.1.tgz",
+    "integrity": "sha512-x1UasdZk4HXLRTdLBc15dG0tLO4A9WzCQvdNW+TdO85k0EYHpWh406YIpTAi0KRyBkovZK6pS8u770PKASgBbw=="
   },
   {
     "name": "@monetazo/ui",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Atelier components for React: buttons, fields, pickers, dialogs, drawers, tables, toasts and the app shell.",
-    "size": 83323,
-    "unpackedSize": 350873,
-    "files": 33,
-    "tarball": "/npm/@monetazo/ui/-/ui-0.2.0.tgz",
-    "integrity": "sha512-GHekIImp9B5mnzewu+vC23xElnY2TxqGn19lcGfK9AoHCdmy5SKeJW+IkkAfGP1yRkgfsCWUI4+NeHZPyLrjLg=="
+    "size": 85299,
+    "unpackedSize": 355005,
+    "files": 34,
+    "tarball": "/npm/@monetazo/ui/-/ui-0.2.1.tgz",
+    "integrity": "sha512-Gd0BfJwKeO1YzHFyi5KZfCCDHAAURbcGHj/bA7ZGsFZHkPo7RGjOgneDNozAsR5oe0qVSK6GdnmTU8RtKVUCTg=="
   }
 ]

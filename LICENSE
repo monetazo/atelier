@@ -1,3 +1,64 @@
-Copyright © 2026 Monetazo. All rights reserved.
+Atelier Community License 1.0
 
-This repository and the @monetazo packages are published for reference and for use in Monetazo products. No licence to copy, modify or redistribute them is granted unless Monetazo agrees in writing.
+Copyright (c) 2026 Bhoral LLC, doing business as Monetazo ("Monetazo").
+
+Atelier is source available. This is not an open source licence as defined by the Open Source Initiative, because free use has a turnover limit.
+
+1. What this covers
+
+"Atelier" means the source code, packages, design tokens, documentation and other material in this repository, and the @monetazo/tokens, @monetazo/i18n, @monetazo/ui, mz_ui and mz_i18n packages, in every version published before or with this licence and every later version that includes it. Third-party material keeps its own licence (section 7).
+
+2. Who may use it free of charge
+
+You may use Atelier under this licence if you are:
+
+(a) a person acting for yourself; or
+(b) an organisation whose Annual Turnover is less than US$500,000.
+
+"Annual Turnover" means total gross revenue from all sources over your last 12 full months, added together with that of every organisation that controls you, is controlled by you, or is under common control with you. Convert other currencies to US dollars at a published rate for the end of that period. An organisation less than 12 months old counts the revenue it has had so far.
+
+If you build something with Atelier for a client, the client must also qualify under this section or have a commercial licence.
+
+3. What you may do
+
+If you qualify, Monetazo grants you a worldwide, royalty-free, non-exclusive licence to use, copy, modify and distribute Atelier, and to include it in your own products, including commercial ones, on the conditions below.
+
+4. Credit
+
+(a) In every product, website or app that uses Atelier and is available to anyone outside your organisation, show this credit where users can reasonably find it, such as the footer, About screen, settings or credits page:
+
+    Built with Atelier by Monetazo
+
+    It must be readable and, where links are possible, link to https://ui.monetazo.com.
+
+(b) Keep all copyright and licence notices in the source.
+(c) If you distribute a modified version of Atelier, say clearly that you changed it.
+(d) Do not suggest that Monetazo endorses you or your product.
+
+5. Passing it on
+
+If you distribute Atelier's source, or a modified version of it, include this licence. Everyone who receives it must qualify under section 2 or have a commercial licence to use it. Your own code that uses Atelier stays yours, under whatever terms you choose. People who only use your finished product need no licence.
+
+6. When you reach the limit
+
+If your Annual Turnover reaches US$500,000, you may continue under this licence for 90 days. To use Atelier after that, get a commercial licence from Monetazo: legal@bhoral.com.
+
+7. Third-party material
+
+Fonts and other third-party components are licensed by their owners under their own terms, which this licence does not change. The bundled fonts are under the SIL Open Font License 1.1; see the OFL files next to them.
+
+8. Names and logos
+
+This licence gives no right to use the Monetazo or Atelier names, logos or trademarks, except to give the credit in section 4 and to say truthfully where the software came from. Remove the Monetazo logo from your own products.
+
+9. Ending
+
+If you break this licence, your rights end unless you fix the problem within 30 days of learning about it. Sections 10 and 11 continue after it ends.
+
+10. No warranty
+
+Atelier is provided "as is", without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, title and non-infringement.
+
+11. Limit of liability
+
+To the fullest extent the law allows, Monetazo is not liable for any claim, damages or other liability arising from Atelier or its use, whether in contract, tort or otherwise.

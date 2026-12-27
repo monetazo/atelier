@@ -1,0 +1,273 @@
+{
+  "note": "English is the key and has no file. Every non-English catalogue below is machine translated (2026-12-23) and has not been reviewed by a person; set reviewed to the date a person checks it.",
+  "locales": {
+    "hi": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ar": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "fr": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "de": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "es": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sq": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "as": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "eu": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "bn": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "brx": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "bs": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "bg": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ca": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "zh": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "zh-hant": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "hr": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "cs": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "da": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "doi": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "nl": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "et": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "fil": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "fi": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "gl": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "el": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "gu": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ht": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "hu": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "is": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "iu": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ga": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "it": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "kn": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ks": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "kok": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ko": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "lv": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "lt": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "lb": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "mk": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "mai": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ml": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "mt": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "mni": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "mr": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ne": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "nb": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "or": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "pl": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "pt": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "pa": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ro": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ru": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sa": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sat": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sr": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sd": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sk": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sl": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "sv": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ta": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "te": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "tr": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "uk": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "ur": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "vi": {
+      "status": "machine-translated",
+      "reviewed": null
+    },
+    "cy": {
+      "status": "machine-translated",
+      "reviewed": null
+    }
+  }
+}

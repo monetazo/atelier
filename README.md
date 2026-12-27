@@ -11,12 +11,13 @@ Principles, tokens, and React and Flutter components behind every Monetazo scree
 
 <p>
   <a href="https://ui.monetazo.com"><img alt="Docs" src="https://img.shields.io/badge/docs-ui.monetazo.com-CCFF3D?style=flat-square&labelColor=0F1115"></a>
-  <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.2.0-CCFF3D?style=flat-square&labelColor=0F1115"></a>
+  <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.2.1-CCFF3D?style=flat-square&labelColor=0F1115"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-CCFF3D?style=flat-square&labelColor=0F1115">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App_Router-CCFF3D?style=flat-square&labelColor=0F1115">
   <a href="https://pub.dev/packages/mz_ui"><img alt="pub.dev" src="https://img.shields.io/pub/v/mz_ui?label=pub.dev&style=flat-square&color=CCFF3D&labelColor=0F1115"></a>
   <img alt="WCAG 2.1 AA" src="https://img.shields.io/badge/WCAG_2.1-AA-CCFF3D?style=flat-square&labelColor=0F1115">
-  <img alt="6 languages" src="https://img.shields.io/badge/languages-68-CCFF3D?style=flat-square&labelColor=0F1115">
+  <a href="LICENSE"><img alt="Licence: Atelier Community" src="https://img.shields.io/badge/licence-Atelier_Community-CCFF3D?style=flat-square&labelColor=0F1115"></a>
+  <img alt="68 languages" src="https://img.shields.io/badge/languages-68-CCFF3D?style=flat-square&labelColor=0F1115">
 </p>
 
 <p>
@@ -120,6 +121,21 @@ MaterialApp(
 
 Read more about our voice, our writing rules and how a screen goes from brief to release on the [Language page](https://ui.monetazo.com/language/).
 
+## Licence and credit
+
+Atelier is source available under the [Atelier Community License 1.0](LICENSE). You can use it, change it and ship it in commercial products, free of charge, if you are:
+
+- an individual, or
+- an organisation with annual turnover under **US$500,000**, counting related companies. If you build for a client, the client must qualify too.
+
+In return, show this credit in any product people outside your organisation can use, for example in the footer, About screen or credits page:
+
+```html
+<a href="https://ui.monetazo.com">Built with Atelier by Monetazo</a>
+```
+
+At US$500,000 or more you need a commercial licence: [legal@bhoral.com](mailto:legal@bhoral.com). If you grow past the limit, you have 90 days to arrange one. The Monetazo name and logo are not part of the licence. This is a summary; the [LICENSE](LICENSE) is what applies.
+
 ## Inside this repository
 
 This repository holds the Atelier website and the Monetazo package registry, both served from [ui.monetazo.com](https://ui.monetazo.com).
@@ -128,7 +144,8 @@ This repository holds the Atelier website and the Monetazo package registry, bot
 site/              React specimens and site styles
 flutter-gallery/   Flutter specimens, built for the web
 examples/nextjs/   A Next.js starter
-packages/flutter/  mz_ui and mz_i18n, as published
+packages/react/    @monetazo/ui, i18n and tokens source, as published
+packages/flutter/  mz_ui and mz_i18n source, as published
 scripts/           Builds the pages, packages and gallery
 functions/npm/     The npm registry, read-only
 functions/pub/     The Flutter (pub) registry, read-only
@@ -136,7 +153,7 @@ public/            The published site, tarballs and archives
 docs/              Release steps for maintainers
 ```
 
-The React package sources live in the main Monetazo codebase; the Flutter packages are here as published, under `packages/flutter/`. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
+The React and Flutter source is here as published, under `packages/`. It is copied from the main Monetazo codebase at each release. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
 
 <br>
 
@@ -146,6 +163,6 @@ The React package sources live in the main Monetazo codebase; the Flutter packag
 
 **[Monetazo](https://monetazo.com)** · Software that moves money, people and moments.
 
-<sub>Atelier documentation at <a href="https://ui.monetazo.com">ui.monetazo.com</a> · Copyright © 2026 Monetazo. All rights reserved.</sub>
+<sub>Atelier documentation at <a href="https://ui.monetazo.com">ui.monetazo.com</a> · Copyright © 2026 Bhoral LLC, doing business as Monetazo · <a href="LICENSE">Atelier Community License 1.0</a></sub>
 
 </div>

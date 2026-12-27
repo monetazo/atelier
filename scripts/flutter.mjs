@@ -7,8 +7,9 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LICENCE, LICENCE_README } from "./licence.mjs";
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MZ = resolve(ROOT, "../monetazo");
 const SNAP = join(ROOT, "build/snapshot");
@@ -151,10 +152,10 @@ for (const p of PKGS) {
   for (const c of p.copy) cpSync(join(SRC, p.name, c), join(dir, c), { recursive: true, filter: (s) => !/\.dart_tool|\.DS_Store/.test(s) });
   const pubspec = { name: p.name, description: p.description, ...common(p.name), topics: p.topics, ...p.pubspec };
   write(join(dir, "pubspec.yaml"), yaml(pubspec));
-  write(join(dir, "README.md"), `# ${p.name}\n\nPart of **Atelier**, the Monetazo design language. Documentation and live specimens: https://ui.monetazo.com/flutter/\n\n${p.readme}\n\n## Install\n\n\`\`\`sh\nflutter pub add ${p.name}\n\`\`\`\n\nThe same versions are also served from the Monetazo registry:\n\n\`\`\`yaml\ndependencies:\n  ${p.name}:\n    hosted: ${HOSTED}\n    version: ^${VERSION}\n\`\`\`\n\nSee [example/main.dart](example/main.dart).\n\nCopyright Monetazo. All rights reserved.\n`);
-  write(join(dir, "CHANGELOG.md"), `## 0.1.1\n\n- Works with current Flutter: allows intl 0.20, timezone 0.11 and flutter_secure_storage 10 and 11.\n- Adds an example, and links the source on GitHub.\n\n## 0.1.0\n\nFirst release.\n`);
+  write(join(dir, "README.md"), `# ${p.name}\n\nPart of **Atelier**, the Monetazo design language. Documentation and live specimens: https://ui.monetazo.com/flutter/\n\n${p.readme}\n\n## Install\n\n\`\`\`sh\nflutter pub add ${p.name}\n\`\`\`\n\nThe same versions are also served from the Monetazo registry:\n\n\`\`\`yaml\ndependencies:\n  ${p.name}:\n    hosted: ${HOSTED}\n    version: ^${VERSION}\n\`\`\`\n\nSee [example/main.dart](example/main.dart).\n\n${LICENCE_README}`);
+  write(join(dir, "CHANGELOG.md"), `## 0.1.2\n\n- New licence: the Atelier Community License 1.0. Free, with credit, for individuals and organisations with annual turnover under US$500,000. No code changes.\n\n## 0.1.1\n\n- Works with current Flutter: allows intl 0.20, timezone 0.11 and flutter_secure_storage 10 and 11.\n- Adds an example, and links the source on GitHub.\n\n## 0.1.0\n\nFirst release.\n`);
   write(join(dir, "example/main.dart"), p.example);
-  write(join(dir, "LICENSE"), "Copyright (c) 2026 Monetazo. All rights reserved.\n\nNo licence to copy, modify or redistribute this package is granted unless Monetazo agrees in writing.\nThe fonts under fonts/ are licensed under the SIL Open Font License 1.1; see the OFL files next to them.\n");
+  write(join(dir, "LICENSE"), LICENCE);
 }
 
 // Check the packages resolve and analyse cleanly on their own, the way a consumer gets them.
