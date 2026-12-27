@@ -1,6 +1,6 @@
 {
   "name": "@monetazo/i18n",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Languages for Atelier: locale list, translations, provider and formatting.",
   "type": "module",
   "main": "./dist/index.js",

@@ -390,16 +390,147 @@
         }
       },
       "published": "2026-12-27T04:41:01.393Z"
+    },
+    {
+      "version": "0.1.3",
+      "archive_url": "/pub/packages/mz_ui/versions/0.1.3.tar.gz",
+      "archive_sha256": "a0f33ba3636f4a0ac84d06a355da59a0fac83b28fc42cbdb4e6bb9b750dc00cb",
+      "pubspec": {
+        "name": "mz_ui",
+        "description": "Atelier for Flutter: Monetazo design tokens, theme and widgets for the POS register, kiosk, waiter and guest apps.",
+        "version": "0.1.3",
+        "homepage": "https://ui.monetazo.com/flutter/",
+        "repository": "https://github.com/monetazo/atelier/tree/main/packages/flutter/mz_ui",
+        "issue_tracker": "https://github.com/monetazo/atelier/issues",
+        "environment": {
+          "sdk": "^3.6.0",
+          "flutter": ">=3.27.0"
+        },
+        "topics": [
+          "design-system",
+          "ui",
+          "widget",
+          "theme"
+        ],
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "mz_i18n": "^0.1.3"
+        },
+        "flutter": {
+          "fonts": [
+            {
+              "family": "Noto Sans Arabic",
+              "fonts": [
+                {
+                  "asset": "fonts/NotoSansArabic-Regular.ttf",
+                  "weight": 400
+                },
+                {
+                  "asset": "fonts/NotoSansArabic-Medium.ttf",
+                  "weight": 500
+                },
+                {
+                  "asset": "fonts/NotoSansArabic-SemiBold.ttf",
+                  "weight": 600
+                },
+                {
+                  "asset": "fonts/NotoSansArabic-Bold.ttf",
+                  "weight": 700
+                }
+              ]
+            },
+            {
+              "family": "Noto Sans Devanagari",
+              "fonts": [
+                {
+                  "asset": "fonts/NotoSansDevanagari-Regular.ttf",
+                  "weight": 400
+                },
+                {
+                  "asset": "fonts/NotoSansDevanagari-Medium.ttf",
+                  "weight": 500
+                },
+                {
+                  "asset": "fonts/NotoSansDevanagari-SemiBold.ttf",
+                  "weight": 600
+                },
+                {
+                  "asset": "fonts/NotoSansDevanagari-Bold.ttf",
+                  "weight": 700
+                }
+              ]
+            },
+            {
+              "family": "Space Grotesk",
+              "fonts": [
+                {
+                  "asset": "fonts/SpaceGrotesk-Regular.ttf",
+                  "weight": 400
+                },
+                {
+                  "asset": "fonts/SpaceGrotesk-Medium.ttf",
+                  "weight": 500
+                },
+                {
+                  "asset": "fonts/SpaceGrotesk-Bold.ttf",
+                  "weight": 700
+                }
+              ]
+            },
+            {
+              "family": "Inter",
+              "fonts": [
+                {
+                  "asset": "fonts/Inter-Regular.ttf",
+                  "weight": 400
+                },
+                {
+                  "asset": "fonts/Inter-Medium.ttf",
+                  "weight": 500
+                },
+                {
+                  "asset": "fonts/Inter-SemiBold.ttf",
+                  "weight": 600
+                },
+                {
+                  "asset": "fonts/Inter-Bold.ttf",
+                  "weight": 700
+                }
+              ]
+            },
+            {
+              "family": "JetBrains Mono",
+              "fonts": [
+                {
+                  "asset": "fonts/JetBrainsMono-Regular.ttf",
+                  "weight": 400
+                },
+                {
+                  "asset": "fonts/JetBrainsMono-Medium.ttf",
+                  "weight": 500
+                },
+                {
+                  "asset": "fonts/JetBrainsMono-Bold.ttf",
+                  "weight": 700
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "published": "2026-12-27T04:55:19.037Z"
     }
   ],
   "latest": {
-    "version": "0.1.2",
-    "archive_url": "/pub/packages/mz_ui/versions/0.1.2.tar.gz",
-    "archive_sha256": "dfe9d03e06c31ed8af75fda3ace52699506099986a31f8d1a5addf8cffdcd867",
+    "version": "0.1.3",
+    "archive_url": "/pub/packages/mz_ui/versions/0.1.3.tar.gz",
+    "archive_sha256": "a0f33ba3636f4a0ac84d06a355da59a0fac83b28fc42cbdb4e6bb9b750dc00cb",
     "pubspec": {
       "name": "mz_ui",
       "description": "Atelier for Flutter: Monetazo design tokens, theme and widgets for the POS register, kiosk, waiter and guest apps.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "homepage": "https://ui.monetazo.com/flutter/",
       "repository": "https://github.com/monetazo/atelier/tree/main/packages/flutter/mz_ui",
       "issue_tracker": "https://github.com/monetazo/atelier/issues",
@@ -417,7 +548,7 @@
         "flutter": {
           "sdk": "flutter"
         },
-        "mz_i18n": "^0.1.2"
+        "mz_i18n": "^0.1.3"
       },
       "flutter": {
         "fonts": [
@@ -521,6 +652,6 @@
         ]
       }
     },
-    "published": "2026-12-27T04:41:01.393Z"
+    "published": "2026-12-27T04:55:19.037Z"
   }
 }

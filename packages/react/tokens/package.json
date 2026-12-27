@@ -1,6 +1,6 @@
 {
   "name": "@monetazo/tokens",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Atelier design tokens: colour, type, spacing, radius, motion and elevation as CSS variables and JS.",
   "type": "module",
   "main": "./dist/tokens.js",

@@ -13,10 +13,9 @@ Install from the Monetazo registry:
 
 ## Licence and credit
 
-Source available under the Atelier Community License 1.0 (see LICENSE). Free for individuals, and for organisations with annual turnover under US$500,000. Products people outside your organisation can use must show this credit:
+MIT License with additional restrictions (see LICENSE):
 
-> Built with [Atelier](https://ui.monetazo.com) by Monetazo
-
-At US$500,000 or more, ask for a commercial licence: legal@bhoral.com.
+- Show this credit in your product: Built with [Atelier](https://ui.monetazo.com) by Monetazo
+- Free for individuals, and for companies with annual turnover under US$500,000. Others need a commercial licence: legal@bhoral.com
 
 Copyright © 2026 Bhoral LLC, doing business as Monetazo.

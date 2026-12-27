@@ -27,7 +27,7 @@ const esbuild = createRequire(import.meta.url)(join(PNPM, "esbuild@0.28.2/node_m
 const TSC = join(PNPM, "typescript@5.9.3/node_modules/typescript/bin/tsc");
 const TYPES = join(PKGS, "ui/node_modules/@types");
 
-export const VERSION = "0.2.1";
+export const VERSION = "0.2.2";
 const BUILD = join(ROOT, "build/pkgs");
 const REG = join(ROOT, "public/npm");
 const META = { author: "Monetazo", license: "SEE LICENSE IN LICENSE", homepage: "https://ui.monetazo.com", publishConfig: { registry: "https://ui.monetazo.com/npm/" } };

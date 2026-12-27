@@ -7,9 +7,9 @@
     "start": "next start"
   },
   "dependencies": {
-    "@monetazo/i18n": "^0.2.1",
-    "@monetazo/tokens": "^0.2.1",
-    "@monetazo/ui": "^0.2.1",
+    "@monetazo/i18n": "^0.2.2",
+    "@monetazo/tokens": "^0.2.2",
+    "@monetazo/ui": "^0.2.2",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

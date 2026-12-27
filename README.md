@@ -11,12 +11,12 @@ Principles, tokens, and React and Flutter components behind every Monetazo scree
 
 <p>
   <a href="https://ui.monetazo.com"><img alt="Docs" src="https://img.shields.io/badge/docs-ui.monetazo.com-CCFF3D?style=flat-square&labelColor=0F1115"></a>
-  <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.2.1-CCFF3D?style=flat-square&labelColor=0F1115"></a>
+  <a href="https://ui.monetazo.com/packages/"><img alt="Version" src="https://img.shields.io/badge/version-0.2.2-CCFF3D?style=flat-square&labelColor=0F1115"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-CCFF3D?style=flat-square&labelColor=0F1115">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App_Router-CCFF3D?style=flat-square&labelColor=0F1115">
   <a href="https://pub.dev/packages/mz_ui"><img alt="pub.dev" src="https://img.shields.io/pub/v/mz_ui?label=pub.dev&style=flat-square&color=CCFF3D&labelColor=0F1115"></a>
   <img alt="WCAG 2.1 AA" src="https://img.shields.io/badge/WCAG_2.1-AA-CCFF3D?style=flat-square&labelColor=0F1115">
-  <a href="LICENSE"><img alt="Licence: Atelier Community" src="https://img.shields.io/badge/licence-Atelier_Community-CCFF3D?style=flat-square&labelColor=0F1115"></a>
+  <a href="LICENSE"><img alt="Licence: MIT with restrictions" src="https://img.shields.io/badge/licence-MIT_with_restrictions-CCFF3D?style=flat-square&labelColor=0F1115"></a>
   <img alt="68 languages" src="https://img.shields.io/badge/languages-68-CCFF3D?style=flat-square&labelColor=0F1115">
 </p>
 
@@ -123,18 +123,15 @@ Read more about our voice, our writing rules and how a screen goes from brief to
 
 ## Licence and credit
 
-Atelier is source available under the [Atelier Community License 1.0](LICENSE). You can use it, change it and ship it in commercial products, free of charge, if you are:
+Atelier is under the [MIT License with additional restrictions](LICENSE). Use it, change it and ship it, with two conditions:
 
-- an individual, or
-- an organisation with annual turnover under **US$500,000**, counting related companies. If you build for a client, the client must qualify too.
+1. **Credit.** Your product visibly shows this credit:
 
-In return, show this credit in any product people outside your organisation can use, for example in the footer, About screen or credits page:
+   ```html
+   <a href="https://ui.monetazo.com">Built with Atelier by Monetazo</a>
+   ```
 
-```html
-<a href="https://ui.monetazo.com">Built with Atelier by Monetazo</a>
-```
-
-At US$500,000 or more you need a commercial licence: [legal@bhoral.com](mailto:legal@bhoral.com). If you grow past the limit, you have 90 days to arrange one. The Monetazo name and logo are not part of the licence. This is a summary; the [LICENSE](LICENSE) is what applies.
+2. **Turnover limit.** It is free for individuals, and for companies with annual turnover under **US$500,000**. Others need a commercial licence: [legal@bhoral.com](mailto:legal@bhoral.com).
 
 ## Inside this repository
 
@@ -163,6 +160,6 @@ The React and Flutter source is here as published, under `packages/`. It is copi
 
 **[Monetazo](https://monetazo.com)** · Software that moves money, people and moments.
 
-<sub>Atelier documentation at <a href="https://ui.monetazo.com">ui.monetazo.com</a> · Copyright © 2026 Bhoral LLC, doing business as Monetazo · <a href="LICENSE">Atelier Community License 1.0</a></sub>
+<sub>Atelier documentation at <a href="https://ui.monetazo.com">ui.monetazo.com</a> · Copyright © 2026 Bhoral LLC, doing business as Monetazo · <a href="LICENSE">MIT License with additional restrictions</a></sub>
 
 </div>
