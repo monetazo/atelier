@@ -1,0 +1,19 @@
+name: mz_print
+description: ESC/POS thermal printing in pure Dart. Receipts, QR codes, barcodes, images, cash drawer, printer status and network discovery, for Flutter and servers.
+version: 0.1.0
+homepage: https://ui.monetazo.com/flutter/#mz_print
+repository: https://github.com/monetazo/atelier/tree/main/packages/mz_print
+issue_tracker: https://github.com/monetazo/atelier/issues
+topics:
+  - escpos
+  - printing
+  - thermal-printer
+  - receipt
+  - pos
+
+environment:
+  sdk: ^3.6.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

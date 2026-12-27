@@ -15,7 +15,8 @@ const BUILD = join(ROOT, "build/pkgs");
 const T = JSON.parse(readFileSync(join(BUILD, "tokens/tokens.json"), "utf8"));
 const PKGS = JSON.parse(readFileSync(join(PUB, "npm/_meta/index.json"), "utf8"));
 const PUBS = JSON.parse(readFileSync(join(PUB, "pub/_meta/index.json"), "utf8")).packages;
-const FLUTTER_VERSION = PUBS[0].version;
+const FLUTTER_VERSION = PUBS.find((p) => p.name === "mz_ui").version;
+const PRINT_VERSION = PUBS.find((p) => p.name === "mz_print").version;
 const LANGS = Object.keys(JSON.parse(readFileSync(join(BUILD, "i18n/locales.json"), "utf8")).locales).length + 1;
 const OLDER = (name) => Object.keys(JSON.parse(readFileSync(join(PUB, "npm/_meta", `${name.split("/")[1]}.json`), "utf8")).versions).filter((v) => v !== VERSION);
 const VERSION = PKGS[0].version;
@@ -268,7 +269,7 @@ export default function Page() {
 write(join(PUB, "packages/index.html"), page({
   path: "/packages/", title: "Packages · Atelier", description: "Install Atelier for React, Next.js and Flutter from the Monetazo registry: @monetazo/tokens, @monetazo/i18n, @monetazo/ui, mz_ui and mz_i18n.",
   toc: [["install", "Install"], ["react", "React"], ["nextjs", "Next.js"], ["languages", "Languages"], ["list", "Packages"], ["flutter", "Flutter"], ["licence", "Licence"], ["registry", "The registry"]],
-  body: `${head("Packages", "The Monetazo registry", `Atelier ships from Monetazo's own registry: three npm packages at <code>${ORIGIN}/npm/</code> for React and Next.js, and two Dart packages for Flutter, on pub.dev and at <code>${ORIGIN}/pub</code>. npm, pnpm, Yarn, Bun and <code>flutter pub</code> install from it as they would from npmjs.com or pub.dev.`)}
+  body: `${head("Packages", "The Monetazo registry", `Atelier ships from Monetazo's own registry: three npm packages at <code>${ORIGIN}/npm/</code> for React and Next.js, and three Dart packages at <code>${ORIGIN}/pub</code>. <code>mz_ui</code> and <code>mz_i18n</code> are on pub.dev too. npm, pnpm, Yarn, Bun and <code>flutter pub</code> install from it as they would from npmjs.com or pub.dev.`)}
 <section id="install"><h2>Install</h2><p>Tell your package manager where <code>@monetazo</code> packages live. Add one line to the project's <code>.npmrc</code> (pnpm, npm and Bun read it):</p>
 ${code(NPMRC, "ini")}
 <p>Then install. <code>@monetazo/ui</code> brings the tokens and languages with it.</p>
@@ -284,7 +285,8 @@ ${code(NEXT_PAGE, "tsx")}
 ${code(`// pnpm add @monetazo/i18n\nimport { I18nProvider, LanguagePicker } from "@monetazo/i18n";\n\n<I18nProvider initial="hi">\n  <LanguagePicker />\n  {children}\n</I18nProvider>`, "tsx")}</section>
 <section id="list"><h2>Packages</h2><div class="pkgs">${PKGS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Packed</dt><dd>${kb(p.size)}</dd></div><div><dt>Unpacked</dt><dd>${kb(p.unpackedSize)}</dd></div><div><dt>Files</dt><dd>${p.files}</dd></div></dl><p class="pkg__links"><a href="${p.tarball}">Download tarball</a> · <a href="/npm/${p.name}">Registry document</a>${OLDER(p.name).length ? ` · Also ${OLDER(p.name).join(", ")}` : ""}</p><p class="pkg__int"><code>${p.integrity.slice(0, 40)}…</code></p></article>`).join("")}</div></section>
 <section id="flutter"><h2>Flutter</h2><p>For Flutter apps, <code>mz_ui</code> and <code>mz_i18n</code> are on <a href="https://pub.dev/packages/mz_ui">pub.dev</a>, and also served from the Monetazo registry. The <a href="/flutter/">Flutter page</a> shows every widget live, and how to set up the theme.</p>
-${code("flutter pub add mz_ui", "sh")}</section>
+${code("flutter pub add mz_ui", "sh")}
+<p><a href="/flutter/#mz_print"><code>mz_print</code></a> prints receipts and kitchen tickets on thermal printers, from Flutter or any Dart program.</p></section>
 <section id="licence"><h2>Licence and credit</h2><p>Atelier is under the <a href="https://github.com/monetazo/atelier/blob/main/LICENSE">MIT License with additional restrictions</a>. It is free for individuals, and for companies with annual turnover under US$500,000. Your product must visibly show this credit:</p>
 ${code('<a href="https://ui.monetazo.com">Built with Atelier by Monetazo</a>', "html")}
 <p>Companies above the limit need a commercial licence: <a href="mailto:legal@bhoral.com">legal@bhoral.com</a>.</p></section>
@@ -312,7 +314,7 @@ const FLUTTER_WIDGETS = [
 ];
 write(join(PUB, "flutter/index.html"), page({
   path: "/flutter/", title: "Flutter · Atelier", description: "mz_ui and mz_i18n: Atelier for Flutter. Live specimens, install from the Monetazo pub registry, and theme setup.",
-  toc: [["live", "Live specimens"], ["install", "Install"], ["use", "Use"], ["widgets", "Widgets"], ["list", "Packages"]],
+  toc: [["live", "Live specimens"], ["install", "Install"], ["use", "Use"], ["widgets", "Widgets"], ["mz_print", "Receipt printing"], ["list", "Packages"]],
   body: `${head("Flutter", "mz_ui", `Atelier for Flutter: the tokens, theme and widgets behind the POS register, kiosk, waiter, valet and guest apps. The specimens below are the real <code>mz_ui@${FLUTTER_VERSION}</code>, compiled for the web.`)}
 <section id="live"><h2>Live specimens</h2><p>This is Flutter running in your browser. Tap the buttons, type in the fields, sign in on the PIN pad (2580), and switch the page to dark.</p>
 <div class="flutter-frame"><iframe data-flutter="/flutter/gallery/" title="mz_ui live specimens" loading="lazy"></iframe></div></section>
@@ -325,7 +327,11 @@ ${code(`# pubspec.yaml\ndependencies:\n  mz_ui:\n    hosted: ${ORIGIN}/pub\n    
 ${code(`import 'package:flutter/material.dart';\nimport 'package:mz_ui/mz_ui.dart';\n\nvoid main() => runApp(MaterialApp(\n      theme: MzTheme.build(),\n      darkTheme: MzTheme.build(brightness: Brightness.dark),\n      home: Scaffold(\n        body: Center(\n          child: MzButton(\n            label: 'Charge ₹1,240',\n            size: MzButtonSize.large,\n            onPressed: () {},\n          ),\n        ),\n      ),\n    ));`, "dart")}
 <p>Read a colour with <code>MzTheme.of(context).ink</code>, a space with <code>MzSpace.space4</code>, and show feedback with <code>MzToast.show(context, 'Price saved', kind: MzToastKind.success)</code>.</p></section>
 <section id="widgets"><h2>Widgets</h2><table class="table"><thead><tr><th>Widget</th><th>What it is for</th></tr></thead><tbody>${FLUTTER_WIDGETS.map(([n, d]) => `<tr><td><code>${n}</code></td><td>${d}</td></tr>`).join("")}</tbody></table></section>
-<section id="list"><h2>Packages</h2><div class="pkgs">${PUBS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Archive</dt><dd>${kb(p.size)}</dd></div><div><dt>Flutter</dt><dd>3.27+</dd></div><div><dt>Dart</dt><dd>3.6+</dd></div></dl><p class="pkg__links"><a href="https://pub.dev/packages/${p.name}">pub.dev</a> · <a href="${p.archive}">Download archive</a> · <a href="/pub/api/packages/${p.name}">Registry document</a></p><p class="pkg__int"><code>sha256 ${p.sha256.slice(0, 32)}…</code></p></article>`).join("")}</div></section>`,
+<section id="mz_print"><h2>Receipt printing</h2><p><code>mz_print</code> prints to thermal receipt, kitchen and label printers (ESC/POS) in pure Dart, so it also runs on servers. It lays out receipts, prints QR codes, barcodes and logos, opens the cash drawer, finds printers on the network and says when one is out of paper.</p>
+${code(`# pubspec.yaml\ndependencies:\n  mz_print:\n    hosted: ${ORIGIN}/pub\n    version: ^${PRINT_VERSION}`, "yaml")}
+${code(`import 'package:mz_print/mz_print.dart';\nimport 'package:mz_print/mz_print_io.dart';\n\nFuture<void> main() async {\n  final ticket = Ticket(paper: Paper.mm80)\n    ..text('Corner Café', style: const PrintStyle(align: Align.center, bold: true))\n    ..rule()\n    ..pair('2 x Flat white', '9.00')\n    ..qr('https://example.com/receipts/1042')\n    ..cut();\n\n  await printBytes(NetworkTransport('192.168.1.50'), await ticket.toBytes());\n}`, "dart")}
+<p>The <a href="https://github.com/monetazo/atelier/tree/main/packages/mz_print">readme</a> covers tables, images, Hindi and Arabic, Bluetooth and USB, and what to try when a printer misbehaves.</p></section>
+<section id="list"><h2>Packages</h2><div class="pkgs">${PUBS.map((p) => `<article class="pkg"><header><h3><code>${p.name}</code></h3><span class="mz-badge mz-badge--success">${p.version} · latest</span></header><p>${esc(p.description)}</p><dl><div><dt>Archive</dt><dd>${kb(p.size)}</dd></div>${p.name === "mz_print" ? "" : "<div><dt>Flutter</dt><dd>3.27+</dd></div>"}<div><dt>Dart</dt><dd>3.6+</dd></div></dl><p class="pkg__links">${p.name === "mz_print" ? "" : `<a href="https://pub.dev/packages/${p.name}">pub.dev</a> · `}<a href="${p.archive}">Download archive</a> · <a href="/pub/api/packages/${p.name}">Registry document</a></p><p class="pkg__int"><code>sha256 ${p.sha256.slice(0, 32)}…</code></p></article>`).join("")}</div></section>`,
 }));
 
 write(join(PUB, "assets/mark.svg"), MARK.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("var(--line, #2A2E36)", "#2A2E36"));

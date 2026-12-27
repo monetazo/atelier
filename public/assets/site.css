@@ -139,6 +139,7 @@ p { margin: 0 0 1em; }
 
 /* code */
 .code { position: relative; }
+.code + .code, .code + p { margin-top: 14px; }
 .code pre { margin: 0; background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 16px; padding: 18px 76px 18px 20px; overflow-x: auto; font: 500 13px/1.65 ui-monospace, "SF Mono", Menlo, monospace; }
 .code pre code { background: none; padding: 0; font: inherit; }
 .code__copy { position: absolute; top: 10px; right: 10px; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); font: 600 12px/1 var(--font-sans); cursor: pointer; }
@@ -146,7 +147,7 @@ p { margin: 0 0 1em; }
 .tabs-code pre[data-lang]::before { content: attr(data-lang); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 6px; }
 
 /* packages */
-.pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .pkg { background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; }
 .pkg header { display: flex; justify-content: space-between; gap: 8px; align-items: start; flex-wrap: wrap; margin-bottom: 10px; }
 .pkg h3 { font-size: 16px; margin: 0; }
@@ -157,7 +158,7 @@ p { margin: 0 0 1em; }
 .pkg dd { margin: 0; font: 600 15px/1.3 var(--font-display); }
 .pkg__links { margin: 0 0 6px; font-size: 14px; }
 .pkg__int { margin: 0; }
-.pkg__int code { font-size: 11px; color: var(--ink-muted); }
+.pkg__int code { overflow-wrap: anywhere; white-space: normal; font-size: 11px; color: var(--ink-muted); }
 
 /* footer */
 .foot { border-top: 1px solid var(--line); }

@@ -60,10 +60,11 @@ Everything in Atelier is live at **[ui.monetazo.com](https://ui.monetazo.com)**,
 | [`@monetazo/i18n`](https://ui.monetazo.com/packages/#languages) | React, Next.js | 68 languages, each loaded on demand, with server helpers for Next.js. |
 | [`mz_ui`](https://ui.monetazo.com/flutter/) | Flutter | Tokens, `MzTheme` and the widgets of the POS register, kiosk, waiter and guest apps. |
 | [`mz_i18n`](https://ui.monetazo.com/flutter/#list) | Flutter | Generated `MzL10n` strings, the person's language with a venue default, and right to left layout. |
+| [`mz_print`](packages/mz_print) | Dart, Flutter | ESC/POS thermal printing: receipts, QR codes, barcodes, images, cash drawer, status and network discovery. |
 
 ## Quick start
 
-The npm packages come from the Monetazo registry at ui.monetazo.com, and the Flutter packages from pub.dev. No account or token is needed.
+The npm packages come from the Monetazo registry at ui.monetazo.com, and `mz_ui` and `mz_i18n` from pub.dev. No account or token is needed.
 
 **React** (React 19 or later; npm, pnpm, Yarn or Bun)
 
@@ -101,6 +102,27 @@ MaterialApp(
   home: Scaffold(body: MzButton(label: 'Charge ₹1,240', onPressed: () {})),
 );
 ```
+
+**Receipt printing** (Dart 3.6 or later, with or without Flutter)
+
+`mz_print` comes from the Monetazo registry:
+
+```yaml
+dependencies:
+  mz_print:
+    hosted: https://ui.monetazo.com/pub
+    version: ^0.1.0
+```
+
+```dart
+final ticket = Ticket(paper: Paper.mm80)
+  ..pair('2 x Flat white', '9.00')
+  ..qr('https://example.com/receipts/1042')
+  ..cut();
+await printBytes(NetworkTransport('192.168.1.50'), await ticket.toBytes());
+```
+
+The guide is in [`packages/mz_print`](packages/mz_print).
 
 ## Principles
 
@@ -143,6 +165,7 @@ flutter-gallery/   Flutter specimens, built for the web
 examples/nextjs/   A Next.js starter
 packages/react/    @monetazo/ui, i18n and tokens source, as published
 packages/flutter/  mz_ui and mz_i18n source, as published
+packages/mz_print/ mz_print source
 scripts/           Builds the pages, packages and gallery
 functions/npm/     The npm registry, read-only
 functions/pub/     The Flutter (pub) registry, read-only
@@ -150,7 +173,7 @@ public/            The published site, tarballs and archives
 docs/              Release steps for maintainers
 ```
 
-The React and Flutter source is here as published, under `packages/`. It is copied from the main Monetazo codebase at each release. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
+The React and Flutter source is here as published, under `packages/`. It is copied from the main Monetazo codebase at each release, except `mz_print`, which is developed here. The published npm tarballs and Dart archives are kept here under `public/npm/` and `public/pub/`, and a published version never changes. Maintainers can find the release steps in [docs/RELEASING.md](docs/RELEASING.md).
 
 <br>
 

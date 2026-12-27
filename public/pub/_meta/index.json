@@ -16,6 +16,14 @@
       "size": 2225378,
       "sha256": "a0f33ba3636f4a0ac84d06a355da59a0fac83b28fc42cbdb4e6bb9b750dc00cb",
       "archive": "/pub/packages/mz_ui/versions/0.1.3.tar.gz"
+    },
+    {
+      "name": "mz_print",
+      "version": "0.1.0",
+      "description": "ESC/POS thermal printing in pure Dart. Receipts, QR codes, barcodes, images, cash drawer, printer status and network discovery, for Flutter and servers.",
+      "size": 34468,
+      "sha256": "9334d0aeeba28fe8c56c7c63ba3226357c3b3f6f350e2894b7b6bcfb61a930c4",
+      "archive": "/pub/packages/mz_print/versions/0.1.0.tar.gz"
     }
   ]
 }

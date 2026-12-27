@@ -194,4 +194,7 @@ for (const p of PKGS) {
 // The source as published, in this repository, so pub.dev can verify the repository link.
 rmSync(join(OUT), { recursive: true, force: true });
 for (const p of PKGS) cpSync(join(BUILD, p.name), join(OUT, p.name), { recursive: true, filter: (s) => !/\.dart_tool|pubspec\.lock|pubspec_overrides\.yaml|\.flutter-plugins|[\\/]build$/.test(s) });
-write(join(REG, "_meta/index.json"), JSON.stringify({ source: rev, packages: index }, null, 2) + "\n");
+// Packages other scripts publish (mz_print) stay in the index.
+const indexPath = join(REG, "_meta/index.json");
+const others = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")).packages.filter((p) => !PKGS.some((q) => q.name === p.name)) : [];
+write(indexPath, JSON.stringify({ source: rev, packages: [...index, ...others] }, null, 2) + "\n");

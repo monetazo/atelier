@@ -1,6 +1,6 @@
 # Releasing Atelier
 
-`LICENSE` at the root is the one copy of the licence text; `scripts/licence.mjs` puts it in every package. `packages.mjs` also writes the React source to `packages/react/`, and `flutter.mjs` the Flutter source to `packages/flutter/`: never edit those by hand.
+`LICENSE` at the root is the one copy of the licence text; `scripts/licence.mjs` puts it in every package. `packages.mjs` also writes the React source to `packages/react/`, and `flutter.mjs` the Flutter source to `packages/flutter/`: never edit those by hand. `packages/mz_print/` is the exception: it is developed in this repository.
 
 The site and both registries deploy together to Cloudflare Pages (project `monetazo-ui`). Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in your environment first. The build scripts expect the Monetazo source checked out next to this repository, at `../monetazo`, and Flutter at `~/development/flutter` (or set `FLUTTER`).
 
@@ -39,9 +39,20 @@ Cloudflare Pages serves files up to 25 MiB: keep every tarball under that (`@mon
    wrangler pages deploy --branch main
    ```
 
+### mz_print
+
+Raise `version` in `packages/mz_print/pubspec.yaml`, add a `CHANGELOG.md` entry, then:
+
+```bash
+node scripts/print.mjs && node scripts/site.mjs
+wrangler pages deploy --branch main
+```
+
+The script checks formatting, analyzes, runs the tests and packs. `mz_print` is not on pub.dev.
+
 ### pub.dev
 
-The same versions go to pub.dev under the owner's Google account (`dart pub login` once). Take the packed archives from `public/pub/packages/`, unpack each outside this repository (pub ignores files this repository's `.gitignore` hides), then in each pubspec remove `publish_to` and change the `mz_ui` dependency to `mz_i18n: ^<version>`. Publish `mz_i18n` first, then `mz_ui`:
+The same versions of `mz_ui` and `mz_i18n` go to pub.dev under the owner's Google account (`dart pub login` once). Take the packed archives from `public/pub/packages/`, unpack each outside this repository (pub ignores files this repository's `.gitignore` hides), then in each pubspec remove `publish_to` and change the `mz_ui` dependency to `mz_i18n: ^<version>`. Publish `mz_i18n` first, then `mz_ui`:
 
 ```bash
 flutter pub publish --dry-run
